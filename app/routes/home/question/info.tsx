@@ -1,7 +1,9 @@
+import { SimpleAlert } from '@/components/common/alert';
 import { GlobalError } from '@/components/common/error';
+import { Loading } from '@/components/common/load';
 import { AnswerInfo, MetaInfo } from '@/components/question/info';
 import { SingleQuestionCommonPart } from '@/components/question/list';
-import { Separator } from '@/components/ui/separator';
+import { useDelayedLoading } from '@/hooks/use-delayed-loading';
 import { QuestionPageSource } from '@/type/enum';
 import type { QuestionInfoResp } from '@/type/question';
 import { useQuestionOtherDictList } from '@/util/fetcher';
@@ -9,9 +11,6 @@ import { httpClient } from '@/util/http';
 import { ObjectUtil, TextbookUtil } from '@/util/object';
 import { useMemo } from 'react';
 import type { Route } from './+types/info';
-import { Loading } from '@/components/common/load';
-import { useDelayedLoading } from '@/hooks/use-delayed-loading';
-import { SimpleAlert } from '@/components/common/alert';
 
 // 题目详情
 
@@ -61,19 +60,21 @@ export default function Index({ loaderData }: Route.ComponentProps) {
   }, [dictListResp]);
 
   return (
-    <div className="p-3 bg-card space-y-3">
+    <div className="space-y-3">
       {useDelayedLoading(dictListRespLoading) && <Loading />}
       {dictListRespErr && <SimpleAlert title="题目标签集合查询出错" message={dictListRespErr.message} />}
 
-      <MetaInfo />
+      <div className="bg-card p-3">
+        <MetaInfo />
+      </div>
 
-      <Separator />
+      <div className="bg-card p-3">
+        <SingleQuestionCommonPart pageSource={QuestionPageSource.List} otherDictListRecord={otherDictListRecord} questionInfo={info.baseInfo} />
+      </div>
 
-      <SingleQuestionCommonPart pageSource={QuestionPageSource.List} otherDictListRecord={otherDictListRecord} questionInfo={info.baseInfo} />
-
-      <Separator />
-
-      <AnswerInfo infoResp={info} />
+      <div className="bg-card p-3">
+        <AnswerInfo infoResp={info} />
+      </div>
     </div>
   );
 }

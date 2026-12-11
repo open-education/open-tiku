@@ -193,14 +193,14 @@ export default function Index({ loaderData }: Route.ComponentProps) {
   const showLoading = useDelayedLoading(infoRespLoading || baseRespLoading || listRespLoading || dictListRespLoading);
 
   return (
-    <div className="p-3 bg-card space-y-3">
+    <div className="space-y-3">
       {showLoading && <Loading />}
       {infoRespErr}
       {baseRespErr}
       {listRespErr}
       {dictListRespErr && <SimpleAlert title="分层体系获取出错" message={dictListRespErr.message} />}
 
-      <div className="relative">
+      <div className="relative bg-card p-3">
         {showParent && (
           <div className="rounded-2xl border border-amber-500/30 border-l-4 border-l-amber-500 bg-amber-500/4 p-5 shadow-2xs transition-colors hover:bg-amber-500/6 sm:p-6">
             <div className="flex items-start justify-between gap-4 sm:gap-6">
@@ -282,7 +282,7 @@ export default function Index({ loaderData }: Route.ComponentProps) {
           <span className="text-xs text-muted-foreground">按认知梯度由浅入深排列</span>
         </div>
 
-        <div className="space-y-2">
+        <div className="space-y-3">
           {similarGroups.map((group) => {
             const Icon = group.icon;
             const levelInfo = questionLevelDict[group.label];
@@ -331,7 +331,7 @@ export default function Index({ loaderData }: Route.ComponentProps) {
                 {!isEmpty && !isCollapsed && (
                   <div className="divide-y divide-border/60 border-t border-border/60">
                     {items.map((item) => (
-                      <div key={item.id} className="group flex items-start justify-between p-3 gap-4 transition-colors hover:bg-muted/25">
+                      <div key={item.id} className="group flex items-start justify-between px-3 py-2 gap-4 transition-colors hover:bg-muted/25">
                         <div className="flex min-w-0 items-start gap-3">
                           <span
                             aria-hidden="true"
