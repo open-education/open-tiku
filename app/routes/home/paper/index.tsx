@@ -3,7 +3,7 @@ import { PaperPageSource } from '@/type/enum';
 import type { PaperListReq } from '@/type/paper';
 import { StringConst } from '@/util/string';
 import { useState } from 'react';
-import type { Route } from './+types/paper';
+import type { Route } from './+types/index';
 
 export function meta({}: Route.MetaArgs) {
   return [

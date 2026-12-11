@@ -1,7 +1,20 @@
 import { UserRoleType } from '@/type/enum';
 import type { OpsMenu } from '@/type/menu';
 import type { UserInfoResp } from '@/type/user';
-import { ChartColumnIcon, CircleCheckBig, House, LayoutDashboard, NotebookPen, School, Settings, Settings2, Trophy, Users, Wand } from 'lucide-react';
+import {
+  ChartColumnIcon,
+  CircleCheckBig,
+  House,
+  LayoutDashboard,
+  NotebookPen,
+  Radar,
+  School,
+  Settings,
+  Settings2,
+  Trophy,
+  Users,
+  Wand,
+} from 'lucide-react';
 
 // 左侧菜单内容
 // 权限配置注意, 会优先直接放行 父路径
@@ -170,6 +183,15 @@ export const menuItems: OpsMenu[] = [
       { key: 'ops-system-user-session', title: '用户 Session 列表', url: '/ops/user/session', login: true, role: UserRoleType.Teacher },
     ],
   },
+  {
+    key: 'ops-system-report',
+    title: '网站舆情',
+    url: '',
+    icon: Radar,
+    login: true,
+    role: UserRoleType.Teacher,
+    items: [{ key: 'ops-system-report-list', title: '投诉', url: '/ops/report', login: true, role: UserRoleType.Teacher }],
+  },
 ];
 
 // key 为终端路由, value 中 title 为 title/subTitle 用户面包屑, login 是否需要登录 role 访问该路由的角色
@@ -214,6 +236,18 @@ export const getMenuMap = () => {
     title: '任务作答',
     login: true,
     role: UserRoleType.Student,
+  };
+  map['/question/info'] = {
+    key: 'question-info',
+    title: '题目详情',
+    login: false,
+    role: UserRoleType.None,
+  };
+  map['/question/similar'] = {
+    key: 'question-similar',
+    title: '变式题列表',
+    login: false,
+    role: UserRoleType.None,
   };
 
   return map;

@@ -3,7 +3,7 @@ import { QuestionPageSource } from '@/type/enum';
 import type { QuestionListReq } from '@/type/question';
 import { StringConst } from '@/util/string';
 import { useState } from 'react';
-import type { Route } from './+types/index';
+import type { Route } from '../+types/index';
 
 export function meta({}: Route.MetaArgs) {
   return [

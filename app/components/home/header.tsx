@@ -20,21 +20,13 @@ interface SystemMenuItem {
 // 系统菜单
 const defaultSystemMenuItems: SystemMenuItem[] = [
   { key: 'question', url: '/question', label: '题库中心' },
-  { key: 'question-paper', url: '/question/paper', label: '试卷库' },
+  { key: 'paper', url: '/paper', label: '试卷库' },
 ];
 
 // 各角色专属菜单映射表
 const defaultRoleMenuMap: Record<number, SystemMenuItem[]> = {
-  [UserRoleType.Student]: [
-    { key: 'student', url: '/student', label: '我的工作台' },
-    { key: 'student-homework', url: '/student/homework', label: '我的作业' },
-  ],
-  [UserRoleType.Teacher]: [
-    { key: 'ops-my', url: '/ops', label: '我的工作台' },
-    { key: 'ops-my-question', url: '/ops/my/question', label: '我的题目' },
-    { key: 'ops-my-paper', url: '/ops/my/paper', label: '我的试卷' },
-    { key: 'ops-class', url: '/ops/class', label: '我的班级' },
-  ],
+  [UserRoleType.Student]: [{ key: 'student', url: '/student', label: '我的工作台' }],
+  [UserRoleType.Teacher]: [{ key: 'ops-my', url: '/ops', label: '我的工作台' }],
 };
 
 export default function Header() {

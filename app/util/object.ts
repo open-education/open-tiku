@@ -66,6 +66,18 @@ export const ObjectUtil = {
     const num = raw && raw.trim() !== '' ? Number(raw) : undefined;
     return num !== undefined && Number.isFinite(num) && num > 0 ? num : 0;
   },
+
+  // 字符串转为指定枚举值，失败或为空时返回默认值
+  strToEnum: <T extends Record<string, string>>(
+    raw: string | null,
+    enumObj: T,
+    defaultValue: T[keyof T]
+  ): T[keyof T] => {
+    const val = raw?.trim();
+    return val && Object.values(enumObj).includes(val)
+      ? (val as T[keyof T])
+      : defaultValue;
+  },
 };
 
 // 章节知识点数据处理工具

@@ -1,12 +1,11 @@
 import { TitleShow } from '@/components/common/title';
-import { SimpleTooltip } from '@/components/common/tooltip';
 import { Badge } from '@/components/ui/badge';
 import type { BoardResp } from '@/type/bord';
 import type { TextbookResp } from '@/type/textbook';
 import { formatNumber } from '@/util/fmt';
-import { StringUtil } from '@/util/string';
 import { cn } from 'cn';
 import { BookOpen, Clock, TrendingUp, Upload, Users } from 'lucide-react';
+import { Link } from 'react-router';
 
 // 统计面板
 // 统计面板的数据需要延后生成, 避免每次都重复计算且可能拖慢网站速度
@@ -57,7 +56,7 @@ export default function Board({ pathMap, boardResp }: BoardProps) {
         <p className="text-sm text-gray-500">一线教师高频使用的优质教学资源</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* 最新上传 */}
         <div className="bg-card border">
           <div className="px-4 h-12 border-b flex items-center gap-2 text-sm font-bold">
@@ -67,9 +66,6 @@ export default function Board({ pathMap, boardResp }: BoardProps) {
           <div>
             {boardResp.latestQuestions?.length ? (
               boardResp.latestQuestions.map((q, i) => {
-                // 截断标题
-                const { content, truncated } = StringUtil.safeTruncateMath(q.title, 25);
-
                 return (
                   <div
                     key={q.id}
@@ -77,15 +73,9 @@ export default function Board({ pathMap, boardResp }: BoardProps) {
                   >
                     <RankBadge n={i + 1} />
                     <div className="min-w-0 flex-1">
-                      {truncated ? (
-                        <SimpleTooltip
-                          tip={<TitleShow title={content} comment="" images={[]} />}
-                          content={<TitleShow title={q.title} comment="" images={[]} />}
-                          className="max-w-120"
-                        />
-                      ) : (
-                        <TitleShow title={content} comment="" images={[]} />
-                      )}
+                      <Link to={`/question/info?id=${q.id}`} target="_blank">
+                        <TitleShow title={q.title} comment="" images={[]} />
+                      </Link>
                     </div>
                     <span className="text-xs text-muted-foreground shrink-0">{q.timeDesc}</span>
                   </div>

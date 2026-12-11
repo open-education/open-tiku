@@ -4,9 +4,9 @@ export interface ReportAddReq {
 	id?: number;
 	reportType: number;
 	reportId: number;
-	value: string;
+	code: string;
 	label: string;
-	desc: string;
+	description: string;
 	content: string;
 	sourceUrl: string;
 	fileList: FileInfo[];
