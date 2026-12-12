@@ -65,6 +65,7 @@ export interface QuestionBaseInfoResp {
   questionId?: string; // 题目标识
   questionCode?: string; // 题目标识
   duration: number; // 预估用时分钟
+  edition?: string; // 教材版本
   questionCateId: number;
   questionTypeId: number;
   questionTagIds?: number[];
@@ -152,6 +153,7 @@ export interface CreateQuestionReq {
   checkMethod?: string; // 判断口径
   roleDesc?: string; // 角色用途
   diagnosisTab?: Diagnosis[]; // 诊断步骤
+  edition?: string; // 教材版本
   sourceId?: number; // 母题标识, 默认无
   relationType: number; // 变式题分类
   questionCateId: number; // 题目分类标识

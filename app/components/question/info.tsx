@@ -144,6 +144,11 @@ function MetaInfo() {
         <span>8 分钟</span>
       </div>
 
+      <div className="flex items-center gap-3">
+        <span className="text-sm">教材版本</span>
+        <span>XJ7A</span>
+      </div>
+
       <div className="flex items-center gap-3 col-span-2 lg:col-span-3">
         <span className="text-sm">知识点</span>
         <span>一次函数与反比例函数的综合</span>

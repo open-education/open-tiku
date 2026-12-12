@@ -630,6 +630,12 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
               </FieldLabel>
               <Input value={addReq.duration} id="question-duration" placeholder="6" onChange={(e) => updateAddReq('duration', e.target.value)} />
             </Field>
+            <Field>
+              <FieldLabel htmlFor="question-duration" className="text-sm">
+                教材版本
+              </FieldLabel>
+              <Input value={addReq.edition} id="question-duration" placeholder="XJ7A" onChange={(e) => updateAddReq('edition', e.target.value)} />
+            </Field>
           </FieldGroup>
 
           <FieldGroup className="grid grid-cols-2">
