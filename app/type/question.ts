@@ -1,4 +1,4 @@
-import type { QuestionPageSource } from './enum';
+import type { QuestionPageSource } from '@/type/enum';
 
 // 题目列表搜索字段维护
 export interface QuestionSearch {
@@ -62,6 +62,9 @@ export interface QuestionBaseInfoResp {
   id: number;
   chapterPath: string;
   knowledgePath: string;
+  questionId?: string; // 题目标识
+  questionCode?: string; // 题目标识
+  duration: number; // 预估用时分钟
   questionCateId: number;
   questionTypeId: number;
   questionTagIds?: number[];
@@ -100,6 +103,11 @@ export interface QuestionListResp {
 
 // 题目其它信息返回
 export interface QuestionExtraInfoResp {
+  mainCheckPoint?: string; // 主卡点
+  diagnosisSet?: string[]; // 卡点合集
+  checkMethod?: string; // 判断口径
+  roleDesc?: string; // 角色用途
+  diagnosisTab?: Diagnosis[]; // 诊断步骤
   answer?: string;
   knowledge?: string;
   analysis?: Content;
@@ -124,9 +132,26 @@ export interface QuestionSimilarListReq {
   pageSize: number;
 }
 
+// 诊断表
+export interface Diagnosis {
+  check: string; // 错步自查
+  step: string; // 解析步骤
+  code: string; // 认知卡点
+  name: string; // 认知卡点名称
+  hint: string; // 卡点提示
+}
+
 // 创建题目请求
 export interface CreateQuestionReq {
   id?: number; // 更新时需要主键, 新增时不能传递这个key
+  questionId?: string; // 题目标识
+  questionCode?: string; // 题目标识
+  duration: number; // 预估用时分钟
+  mainCheckPoint?: string; // 主卡点
+  diagnosisSet?: string[]; // 卡点合集
+  checkMethod?: string; // 判断口径
+  roleDesc?: string; // 角色用途
+  diagnosisTab?: Diagnosis[]; // 诊断步骤
   sourceId?: number; // 母题标识, 默认无
   relationType: number; // 变式题分类
   questionCateId: number; // 题目分类标识

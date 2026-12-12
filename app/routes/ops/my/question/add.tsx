@@ -27,6 +27,7 @@ const initAddDefaultReq: CreateQuestionReq = {
   status: 0,
   relationType: QuestionRelationType.Base, // 默认均添加母题
   levelId: 0,
+  duration: 0,
 };
 
 export default function Index() {

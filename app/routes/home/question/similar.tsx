@@ -11,7 +11,6 @@ import { httpClient } from '@/util/http';
 import { ArrayUtil, ObjectUtil, TextbookUtil } from '@/util/object';
 import { BookMarked, ChevronDown, CornerDownRight, Crown, FileCheck2, GitFork, Layers, Sparkles, TrendingUp } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router';
 import type { Route } from './+types/similar';
 
 // 变式题列表
@@ -218,11 +217,11 @@ export default function Index({ loaderData }: Route.ComponentProps) {
                 </div>
               </div>
 
-              <Link to={`/question/info?id=${baseResp?.baseInfo.id}`} state={{ replace: true }} target="_blank">
+              <a href={`/question/info?id=${baseResp?.baseInfo.id}`} target="_blank">
                 <Button variant="outline" size="sm">
-                  <span>详情</span>
+                  详情
                 </Button>
-              </Link>
+              </a>
             </div>
           </div>
         )}
@@ -263,11 +262,11 @@ export default function Index({ loaderData }: Route.ComponentProps) {
                 </div>
               </div>
 
-              <Link to={`/question/info?id=${infoResp?.baseInfo.id}`} state={{ replace: true }} target="_blank">
+              <a href={`/question/info?id=${infoResp?.baseInfo.id}`} target="_blank">
                 <Button variant="default" size="sm">
-                  <span>详情</span>
+                  详情
                 </Button>
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -342,11 +341,11 @@ export default function Index({ loaderData }: Route.ComponentProps) {
                           </div>
                         </div>
 
-                        <Link to={`/question/info?id=${item.id}`} state={{ replace: true }} target="_blank">
+                        <a href={`/question/info?id=${item.id}`} target="_blank">
                           <Button variant="outline" size="sm">
-                            <span>详情</span>
+                            详情
                           </Button>
-                        </Link>
+                        </a>
                       </div>
                     ))}
                   </div>

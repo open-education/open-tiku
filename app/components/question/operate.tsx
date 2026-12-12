@@ -28,7 +28,6 @@ import type {
 import { httpClient } from '@/util/http';
 import { StringConst } from '@/util/string';
 import { useState } from 'react';
-import { Link } from 'react-router';
 import { toast } from 'sonner';
 import type { KeyedMutator } from 'swr';
 
@@ -216,11 +215,11 @@ function QuestionOperateList({ pageSource, baseInfoResp, questionListRespMutate,
     <div className="w-full py-3 flex flex-wrap gap-2">
       {/* 添加变式题 */}
       {pageSource === QuestionPageSource.MyQuestion && baseInfoResp.relationType === QuestionRelationType.Base && (
-        <Button size="sm" variant="outline">
-          <Link to={`/ops/my/question/edit?id=${baseInfoResp.id}&type=2`} target="_blank">
+        <a href={`/ops/my/question/edit?id=${baseInfoResp.id}&type=2`} target="_blank">
+          <Button size="sm" variant="outline">
             添加变式题
-          </Link>
-        </Button>
+          </Button>
+        </a>
       )}
 
       {/* 复制题目 */}
@@ -237,11 +236,11 @@ function QuestionOperateList({ pageSource, baseInfoResp, questionListRespMutate,
       {pageSource === QuestionPageSource.MyQuestion &&
         (baseInfoResp.status === QuestionStatus.Drafting || baseInfoResp.status === QuestionStatus.Rejected) && (
           <>
-            <Button size="sm" variant="outline">
-              <Link to={`/ops/my/question/edit?id=${baseInfoResp.id}&type=1`} target="_blank">
+            <a href={`/ops/my/question/edit?id=${baseInfoResp.id}&type=1`} target="_blank">
+              <Button size="sm" variant="outline">
                 编辑
-              </Link>
-            </Button>
+              </Button>
+            </a>
 
             {baseInfoResp.status === QuestionStatus.Drafting && (
               <Dialog open={openSubmitApprove} onOpenChange={setOpenSubmitApprove}>
@@ -416,26 +415,26 @@ function QuestionOperateList({ pageSource, baseInfoResp, questionListRespMutate,
       )}
 
       {/* 题目详情 */}
-      <Link to={`/question/info?id=${baseInfoResp.id}`} target="_blank">
+      <a href={`/question/info?id=${baseInfoResp.id}`} target="_blank">
         <Button size="sm" variant="outline">
           详情
         </Button>
-      </Link>
+      </a>
 
       {/* 查看变式题 */}
-      <Link to={`/question/similar?id=${baseInfoResp.id}&source=${pageSource}`} target="_blank">
+      <a href={`/question/similar?id=${baseInfoResp.id}&source=${pageSource}`} target="_blank">
         <Button size="sm" variant="outline">
           查看变式题
         </Button>
-      </Link>
+      </a>
 
       {/* 已发布投诉 */}
       {pageSource === QuestionPageSource.List && baseInfoResp.status === QuestionStatus.Published && (
-        <Link to={`/report?id=${baseInfoResp.id}&type=${ReportType.Question}`} target="_blank">
+        <a href={`/report?id=${baseInfoResp.id}&type=${ReportType.Question}`} target="_blank">
           <Button size="sm" variant="destructive">
             投诉
           </Button>
-        </Link>
+        </a>
       )}
     </div>
   );

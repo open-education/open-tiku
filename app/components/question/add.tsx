@@ -5,11 +5,13 @@ import { Loading } from '@/components/common/load';
 import { ChapterDropdownNav } from '@/components/common/nav';
 import { ParseQuestion } from '@/components/common/text';
 import { QuickToolList } from '@/components/common/tool';
+import { DiagnosisTable } from '@/components/question/add/diagnosis';
 import { PreviewInfo } from '@/components/question/list';
 import { MultiTagSelect, TypeSelect } from '@/components/question/tag';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -29,6 +31,7 @@ import { getUserInfo } from '@/util/user';
 import {
   BookOpen,
   Brain,
+  FileCodeCorner,
   FileImage,
   FileText,
   Footprints,
@@ -404,7 +407,7 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
   // 左边区域
   const leftContent = (
     <>
-      {/* ========== 区块 1：基础信息 ========== */}
+      {/* 基础信息 */}
       <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
         <CardHeader>
           <div className="flex items-center gap-2">
@@ -587,7 +590,101 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
         </CardContent>
       </Card>
 
-      {/* ========== 区块 2：题干 ========== */}
+      {/* 元数据信息 */}
+      <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <FileCodeCorner className="w-5 h-5 text-primary" />
+            <CardTitle className="text-sm font-semibold">元数据</CardTitle>
+          </div>
+          <CardDescription>题目元数据维护</CardDescription>
+        </CardHeader>
+        <Separator />
+        <CardContent className="space-y-3">
+          <FieldGroup className="grid grid-cols-4">
+            <Field>
+              <FieldLabel htmlFor="question-id" className="text-sm">
+                题目ID
+              </FieldLabel>
+              <Input
+                value={addReq.questionId}
+                id="question-id"
+                placeholder="S-6.3.12-M-01"
+                onChange={(e) => updateAddReq('questionId', e.target.value)}
+              />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="question-code" className="text-sm">
+                题型码
+              </FieldLabel>
+              <Input
+                value={addReq.questionCode}
+                id="question-code"
+                placeholder="S-6.3.12.1"
+                onChange={(e) => updateAddReq('questionCode', e.target.value)}
+              />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="question-duration" className="text-sm">
+                预估用时（单位：分钟）<span className="text-destructive">*</span>
+              </FieldLabel>
+              <Input value={addReq.duration} id="question-duration" placeholder="6" onChange={(e) => updateAddReq('duration', e.target.value)} />
+            </Field>
+          </FieldGroup>
+
+          <FieldGroup className="grid grid-cols-2">
+            <Field>
+              <FieldLabel htmlFor="question-main-checkpoint" className="text-sm">
+                主卡点（全题唯一，空格分隔）
+              </FieldLabel>
+              <Input
+                value={addReq.mainCheckPoint}
+                id="question-main-checkpoint"
+                placeholder="KP-121 综合题解析式连带出错"
+                onChange={(e) => updateAddReq('mainCheckPoint', e.target.value)}
+              />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="question-diagnostic-set" className="text-sm">
+                诊断卡点集（空格分隔）
+              </FieldLabel>
+              <Input
+                value={addReq.diagnosisSet}
+                id="question-diagnostic-set"
+                placeholder="KP-121 KP-115 KP-122 KP-009"
+                onChange={(e) => updateAddReq('diagnosisSet', e.target.value)}
+              />
+            </Field>
+          </FieldGroup>
+
+          <FieldGroup className="grid grid-cols-1">
+            <Field>
+              <FieldLabel htmlFor="question-checkpoint" className="text-sm">
+                判题口径
+              </FieldLabel>
+              <Input
+                value={addReq.checkMethod}
+                id="question-checkpoint"
+                placeholder="通过 / 半会 / 不通过（过程缺失判无法判定）"
+                onChange={(e) => updateAddReq('checkMethod', e.target.value)}
+              />
+            </Field>
+            <Field>
+              <FieldLabel htmlFor="question-role" className="text-sm">
+                角色用途
+              </FieldLabel>
+              <Input
+                value={addReq.roleDesc}
+                id="question-role"
+                placeholder="多卡点串联与长效验收：母题固定此角色，用于 D15"
+                onChange={(e) => updateAddReq('roleDesc', e.target.value)}
+              />
+            </Field>
+          </FieldGroup>
+        </CardContent>
+      </Card>
+
+      {/* 题干 */}
       <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
         <CardHeader>
           <div className="flex items-center gap-2">
@@ -642,7 +739,7 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
         </CardContent>
       </Card>
 
-      {/* ========== 区块 3：选项 (条件渲染) ========== */}
+      {/* 选项 (条件渲染) */}
       {isChoice && (
         <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
           <CardHeader>
@@ -676,7 +773,7 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
             </div>
 
             {/* 选项列表 */}
-            <div className="space-y-4">
+            <div className="space-y-3">
               {(addReq.options || []).map((opt, optIdx) => (
                 <div key={optIdx} className="bg-muted/10 border rounded-xl p-5 space-y-3 relative transition-all hover:border-primary/20">
                   <div className="flex items-center justify-between">
@@ -730,7 +827,7 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
         </Card>
       )}
 
-      {/* ========== 区块 4：答案与知识点 ========== */}
+      {/* 答案与知识点 */}
       <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
         <CardHeader>
           <div className="flex items-center gap-2">
@@ -768,7 +865,10 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
         </CardContent>
       </Card>
 
-      {/* ========== 区块 5：解题分析 ========== */}
+      {/* 五列诊断表 */}
+      <DiagnosisTable />
+
+      {/* 解题分析 */}
       <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
         <CardHeader>
           <div className="flex items-center gap-2">
@@ -804,7 +904,7 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
         </CardContent>
       </Card>
 
-      {/* ========== 区块 6：解题过程 ========== */}
+      {/* 解题过程 */}
       <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
         <CardHeader>
           <div className="flex items-center gap-2">
@@ -840,7 +940,7 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
         </CardContent>
       </Card>
 
-      {/* ========== 区块 7：步骤提示 ========== */}
+      {/* 步骤提示 */}
       <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
         <CardHeader>
           <div className="flex items-center gap-2">
@@ -877,7 +977,7 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
         </CardContent>
       </Card>
 
-      {/* ========== 区块 8：备注 ========== */}
+      {/* 备注 */}
       <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
         <CardHeader>
           <div className="flex items-center gap-2">

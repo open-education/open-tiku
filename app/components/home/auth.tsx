@@ -44,7 +44,7 @@ export default function Auth({ setSheetOpen }: AuthProps) {
               }
             />
             <DropdownMenuContent>
-              <DropdownMenuItem variant="destructive" onClick={handleLogout} className="text-sm">
+              <DropdownMenuItem variant="destructive" onClick={handleLogout} className="text-sm px-3">
                 <LogOutIcon />
                 退出登录
               </DropdownMenuItem>

@@ -5,7 +5,6 @@ import type { TextbookResp } from '@/type/textbook';
 import { formatNumber } from '@/util/fmt';
 import { cn } from 'cn';
 import { BookOpen, Clock, TrendingUp, Upload, Users } from 'lucide-react';
-import { Link } from 'react-router';
 
 // 统计面板
 // 统计面板的数据需要延后生成, 避免每次都重复计算且可能拖慢网站速度
@@ -73,9 +72,9 @@ export default function Board({ pathMap, boardResp }: BoardProps) {
                   >
                     <RankBadge n={i + 1} />
                     <div className="min-w-0 flex-1">
-                      <Link to={`/question/info?id=${q.id}`} target="_blank">
+                      <a href={`/question/info?id=${q.id}`} target="_blank">
                         <TitleShow title={q.title} comment="" images={[]} />
-                      </Link>
+                      </a>
                     </div>
                     <span className="text-xs text-muted-foreground shrink-0">{q.timeDesc}</span>
                   </div>
