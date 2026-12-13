@@ -47,7 +47,7 @@ const showEdition = (): string => {
 
 export default function Footer() {
   return (
-    <footer className="p-10 bg-muted">
+    <footer className="p-10 bg-muted/80">
       {/* 上部：描述信息与链接列表两端对齐 */}
       <div className="flex flex-wrap justify-between gap-8">
         {/* 描述信息（左） */}
@@ -93,9 +93,9 @@ export default function Footer() {
         <div className="text-base text-foreground text-left">&copy; {showEdition()} 开放题库. All Rights Reserved.</div>
         <div className="text-sm">
           ICP备案号:
-          <Link to="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary">
+          <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary">
             桂ICP备2026001793号-1
-          </Link>
+          </a>
         </div>
       </div>
     </footer>

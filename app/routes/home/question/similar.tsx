@@ -17,7 +17,7 @@ import type { Route } from './+types/similar';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '变式题列表' },
+    { title: '开放题库 · 变式题列表' },
     {
       name: 'description',
       content: '查看题目变式题列表信息',

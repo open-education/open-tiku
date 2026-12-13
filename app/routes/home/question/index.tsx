@@ -7,7 +7,7 @@ import type { Route } from '../+types/index';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '题库中心' },
+    { title: '开放题库 · 题库中心' },
     {
       name: 'description',
       content: '对中小学教材按章节/知识点进行分类, 精选各学科/各类型的原创题目, 整理解析和归类已有的题目',

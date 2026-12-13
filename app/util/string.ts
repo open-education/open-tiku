@@ -5,6 +5,7 @@ import {
   PaperLevelType,
   PaperStatus,
   QuestionStatus,
+  ReportStatus,
   StudentStatus,
   UploadFileType,
 } from '@/type/enum';
@@ -30,6 +31,12 @@ export const StringConst = {
     { id: 2, value: PaperStatus.Pending, label: '待审核' },
     { id: 3, value: PaperStatus.Published, label: '已发布' },
     { id: 4, value: PaperStatus.Rejected, label: '已拒绝' },
+  ],
+  // 投诉审核状态
+  reportStatusList: [
+    { id: 1, value: ReportStatus.Pending, label: '待审核' },
+    { id: 2, value: ReportStatus.Published, label: '已发布' },
+    { id: 3, value: ReportStatus.Rejected, label: '已拒绝' },
   ],
 
   // 查看变式题列表时需要忽略的分层体系

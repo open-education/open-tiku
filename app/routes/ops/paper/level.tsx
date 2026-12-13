@@ -15,7 +15,7 @@ import type { Route } from './+types/level';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '分层组卷' },
+    { title: '我的工作台 · 分层组卷' },
     {
       name: 'description',
       content: '个人中心, 系统设置, 关联教材章节和知识点知识点的关联关系',

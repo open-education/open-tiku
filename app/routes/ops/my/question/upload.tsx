@@ -21,7 +21,7 @@ import type { Route } from './+types/upload';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '上传任务' },
+    { title: '我的工作台 · 上传任务' },
     {
       name: 'description',
       content: '查看我上传的任务列表',

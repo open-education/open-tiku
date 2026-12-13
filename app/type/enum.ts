@@ -31,21 +31,21 @@ export enum UserLoginSource {
 // 题库页面来源
 export enum QuestionPageSource {
   /** 普通的搜索列表 */
-  List = "list",
+  List = 'list',
   /** 我的题目：只有查看和编辑 */
-  MyQuestion = "myQuestion",
+  MyQuestion = 'myQuestion',
   /** 我的审核：只有查看 */
-  MyReview = "myReview",
+  MyReview = 'myReview',
 }
 
 // 试卷页面来源
 export enum PaperPageSource {
   /** 普通的搜索列表 */
-  List = "list",
+  List = 'list',
   /** 我的试卷：只有查看和编辑 */
-  MyPaper = "myPaper",
+  MyPaper = 'myPaper',
   /** 我的审核：只有查看 */
-  MyReview = "myReview",
+  MyReview = 'myReview',
 }
 
 // 第三方登录账号状态
@@ -149,4 +149,11 @@ export enum ReportType {
   None = 0, // 无意义
   Question = 1, // 题目
   Paper = 2, // 试卷
+}
+
+// 投诉状态枚举定义
+export enum ReportStatus {
+  Pending = 1, // 待审核
+  Published = 2, // 已发布
+  Rejected = 3, // 已拒绝
 }

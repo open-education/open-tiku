@@ -7,7 +7,7 @@ import type { Route } from './+types/add';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '添加母题' },
+    { title: '我的工作台 · 添加母题' },
     {
       name: 'description',
       content: '收集整理网站常见的疑问和做一些适当的说明',

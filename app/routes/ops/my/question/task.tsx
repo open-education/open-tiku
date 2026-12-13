@@ -23,7 +23,7 @@ import type { Route } from './+types/task';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '我的任务' },
+    { title: '我的工作台 · 我的任务' },
     {
       name: 'description',
       content: '查看我上传的任务列表',

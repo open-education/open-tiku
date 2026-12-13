@@ -23,7 +23,7 @@ import type { Route } from './+types/report';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '我要投诉' },
+    { title: '开放题库 · 我要投诉' },
     {
       name: 'description',
       content: '提交我的投诉信息',

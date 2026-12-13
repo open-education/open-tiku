@@ -6,6 +6,7 @@ import { QuestionPageSource } from '@/type/enum';
 import type { CountPaperResp, PaperListReq, PaperListResp } from '@/type/paper';
 import type { CountQuestionResp, QuestionListReq, QuestionListResp } from '@/type/question';
 import type { ChapterKnowledgeResp, QuestionCateResp } from '@/type/question-cate';
+import type { ReportListReq, ReportListResp } from '@/type/report';
 import type { TaskListReq, TaskListResp } from '@/type/task';
 import type { TextbookOtherDictListReq, TextbookOtherDictListResp, TextbookOtherDictResp, TextbookResp } from '@/type/textbook';
 import type { UserIdentityListReq, UserIdentityListResp, UserSessionListReq, UserSessionListResp } from '@/type/user';
@@ -239,4 +240,11 @@ export function usePaperList(req: PaperListReq) {
   const reqPath = '/paper/list';
   const key = StringUtil.isNonEmpty(req.textbookPath) ? [reqPath, JSON.stringify(req)] : null;
   return useSWR<PaperListResp>(key, () => httpClient.post<PaperListResp>(reqPath, req), defaultErrConfig);
+}
+
+// 投诉信息列表
+export function useReportList(req: ReportListReq) {
+  const reqPath = '/report/list';
+  const key = [reqPath, JSON.stringify(req)];
+  return useSWR<ReportListResp>(key, () => httpClient.post<ReportListResp>(reqPath, req), defaultErrConfig);
 }

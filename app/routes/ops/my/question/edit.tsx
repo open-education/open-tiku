@@ -10,7 +10,7 @@ import type { Route } from './+types/edit';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '编辑题目或添加变式题' },
+    { title: '我的工作台 · 编辑题目或添加变式题' },
     {
       name: 'description',
       content: '编辑我草稿中的题目或添加变式题',

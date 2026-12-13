@@ -22,7 +22,7 @@ import type { Route } from './+types/dict';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '通用字典维护' },
+    { title: '我的工作台 · 通用字典维护' },
     {
       name: 'description',
       content: '系统设置, 题目类型, 标签, 核心素养等通用字典维护',

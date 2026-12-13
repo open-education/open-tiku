@@ -16,7 +16,7 @@ import type { Route } from './+types/info';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '题目详情' },
+    { title: '开放题库 · 题目详情' },
     {
       name: 'description',
       content: '查看题目详情信息',

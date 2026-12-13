@@ -10,7 +10,7 @@ import type { Route } from './+types/edit';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '编辑试卷' },
+    { title: '我的工作台 · 编辑试卷' },
     {
       name: 'description',
       content: '编辑我草稿中的试卷',

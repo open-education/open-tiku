@@ -18,7 +18,7 @@ import type { Route } from './+types/account';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '第三方账户列表' },
+    { title: '我的工作台 · 第三方账户列表' },
     {
       name: 'description',
       content: '第三方登录账户列表',
