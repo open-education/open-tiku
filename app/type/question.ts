@@ -62,8 +62,8 @@ export interface QuestionBaseInfoResp {
   id: number;
   chapterPath: string;
   knowledgePath: string;
-  questionId?: string; // 题目标识
-  questionCode?: string; // 题目标识
+  qid?: string; // 题目标识
+  code?: string; // 题目标识
   duration: number; // 预估用时分钟
   edition?: string; // 教材版本
   questionCateId: number;
@@ -145,8 +145,8 @@ export interface Diagnosis {
 // 创建题目请求
 export interface CreateQuestionReq {
   id?: number; // 更新时需要主键, 新增时不能传递这个key
-  questionId?: string; // 题目标识
-  questionCode?: string; // 题目标识
+  qid?: string; // 题目标识
+  code?: string; // 题目标识
   duration: number; // 预估用时分钟
   mainCheckPoint?: string; // 主卡点
   diagnosisSet?: string[]; // 卡点合集

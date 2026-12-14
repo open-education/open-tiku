@@ -1,6 +1,6 @@
 import { MultiOptionShow } from '@/components/common/select';
 import { TitleShow } from '@/components/common/title';
-import { AnswerInfo } from '@/components/question/info';
+import { AnswerInfo, MetaInfo } from '@/components/question/info';
 import { QuestionOperateList } from '@/components/question/operate';
 import { TagBottomShow, TagTopShow } from '@/components/question/tag';
 import { Separator } from '@/components/ui/separator';
@@ -97,12 +97,18 @@ function PreviewInfo({ otherDictListRecord, optBgClassName = 'bg-card', infoResp
 
   return (
     <div className="space-y-3">
+      <MetaInfo infoResp={infoResp} />
+
+      <Separator />
+
       <SingleQuestionCommonPart
         pageSource={QuestionPageSource.List}
         otherDictListRecord={otherDictListRecord}
         questionInfo={infoResp?.baseInfo}
         optBgClassName={optBgClassName}
       />
+
+      <Separator />
 
       <AnswerInfo infoResp={infoResp} />
     </div>

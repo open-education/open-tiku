@@ -1,7 +1,7 @@
 import { SimpleAlert } from '@/components/common/alert';
 import { SimpleFullContent } from '@/components/common/content';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import type { QuestionInfoResp } from '@/type/question';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 
 // 答案解析
 interface AnswerInfoProps {
@@ -28,6 +28,44 @@ function AnswerInfo({ infoResp }: AnswerInfoProps) {
       </div>
 
       <div className="space-y-1">
+        <div className="flex items-center gap-1.5 font-bold text-violet-600">
+          <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
+          诊断表
+        </div>
+        <div className="pl-3 text-slate-700">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="text-sm">错步自查（步骤名）</TableHead>
+                <TableHead className="text-sm">解析步骤</TableHead>
+                <TableHead className="text-sm">认知卡点</TableHead>
+                <TableHead className="text-sm">认知卡点名称</TableHead>
+                <TableHead className="text-sm">卡点提示</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {infoResp.extraInfo.diagnosisTab?.length == 0 && (
+                <TableRow>
+                  <TableCell colSpan={5} className="h-15 text-center text-muted-foreground">
+                    暂无数据
+                  </TableCell>
+                </TableRow>
+              )}
+              {infoResp.extraInfo.diagnosisTab?.map((item) => (
+                <TableRow>
+                  <TableCell>{item.check}</TableCell>
+                  <TableCell>{item.step}</TableCell>
+                  <TableCell>{item.code}</TableCell>
+                  <TableCell>{item.name}</TableCell>
+                  <TableCell>{item.hint}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      </div>
+
+      <div className="space-y-1">
         <div className="flex items-center gap-1.5 font-bold text-sky-600">
           <span className="h-1.5 w-1.5 rounded-full bg-sky-500" />
           解题分析
@@ -44,63 +82,6 @@ function AnswerInfo({ infoResp }: AnswerInfoProps) {
         </div>
         <div className="pl-3 text-slate-700">
           <SimpleFullContent content={extraInfo.process?.content || ''} />
-        </div>
-      </div>
-
-      <div className="space-y-1">
-        <div className="flex items-center gap-1.5 font-bold text-violet-600">
-          <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
-          五列诊断表
-        </div>
-        <div className="pl-3 text-slate-700">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>错步自查（步骤名）</TableHead>
-                <TableHead>解析步骤</TableHead>
-                <TableHead>认知卡点</TableHead>
-                <TableHead>认知卡点名称</TableHead>
-                <TableHead>卡点提示</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              <TableRow>
-                <TableCell>第1步 列散客关系式</TableCell>
-                <TableCell>y=40x，x 为正整数。</TableCell>
-                <TableCell>KP-120</TableCell>
-                <TableCell>方案比较漏分类</TableCell>
-                <TableCell>你可能直接写 y=40x 就结束。把这一问限定在「每人分别买票」核对一遍，团体票是另一条式子。</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell>第1步 列散客关系式</TableCell>
-                <TableCell>y=40x，x 为正整数。</TableCell>
-                <TableCell>KP-120</TableCell>
-                <TableCell>方案比较漏分类</TableCell>
-                <TableCell>你可能直接写 y=40x 就结束。把这一问限定在「每人分别买票」核对一遍，团体票是另一条式子。</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell>第1步 列散客关系式</TableCell>
-                <TableCell>y=40x，x 为正整数。</TableCell>
-                <TableCell>KP-120</TableCell>
-                <TableCell>方案比较漏分类</TableCell>
-                <TableCell>你可能直接写 y=40x 就结束。把这一问限定在「每人分别买票」核对一遍，团体票是另一条式子。</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell>第1步 列散客关系式</TableCell>
-                <TableCell>y=40x，x 为正整数。</TableCell>
-                <TableCell>KP-120</TableCell>
-                <TableCell>方案比较漏分类</TableCell>
-                <TableCell>你可能直接写 y=40x 就结束。把这一问限定在「每人分别买票」核对一遍，团体票是另一条式子。</TableCell>
-              </TableRow>
-              <TableRow>
-                <TableCell>第1步 列散客关系式</TableCell>
-                <TableCell>y=40x，x 为正整数。</TableCell>
-                <TableCell>KP-120</TableCell>
-                <TableCell>方案比较漏分类</TableCell>
-                <TableCell>你可能直接写 y=40x 就结束。把这一问限定在「每人分别买票」核对一遍，团体票是另一条式子。</TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
         </div>
       </div>
 
@@ -126,52 +107,50 @@ function AnswerInfo({ infoResp }: AnswerInfoProps) {
 }
 
 // 题目元数据
-function MetaInfo() {
+interface MetaInfoProps {
+  infoResp: QuestionInfoResp;
+}
+function MetaInfo({ infoResp }: MetaInfoProps) {
   return (
     <div className="text-xs grid grid-cols-2 gap-3 lg:grid-cols-4">
       <div className="flex items-center gap-3">
         <span className="text-sm">题目ID</span>
-        <span>S-6.3.12-M-01</span>
+        <span>{infoResp.baseInfo.qid}</span>
       </div>
 
       <div className="flex items-center gap-3">
         <span className="text-sm">题型码</span>
-        <span>S-6.3.12.1</span>
+        <span>{infoResp.baseInfo.code}</span>
       </div>
 
       <div className="flex items-center gap-3">
         <span className="text-sm">预估用时</span>
-        <span>8 分钟</span>
+        <span>{infoResp.baseInfo.duration} 分钟</span>
       </div>
 
       <div className="flex items-center gap-3">
         <span className="text-sm">教材版本</span>
-        <span>XJ7A</span>
-      </div>
-
-      <div className="flex items-center gap-3 col-span-2 lg:col-span-3">
-        <span className="text-sm">知识点</span>
-        <span>一次函数与反比例函数的综合</span>
+        <span>{infoResp.baseInfo.edition}</span>
       </div>
 
       <div className="flex items-center gap-3 col-span-2">
         <span className="text-sm">主卡点（全题唯一）</span>
-        <span>KP-121 综合题解析式连带出错</span>
+        <span>{infoResp.extraInfo.mainCheckPoint}</span>
       </div>
 
       <div className="flex items-center gap-3 col-span-2">
         <span className="text-sm">诊断卡点集</span>
-        <span>KP-121、KP-115、KP-122、KP-009</span>
+        <span>{infoResp.extraInfo.diagnosisSet?.join(', ')}</span>
       </div>
 
       <div className="flex items-center gap-3 col-span-2">
         <span className="text-sm">判题口径</span>
-        <span>通过 / 半会 / 不通过（过程缺失判无法判定）</span>
+        <span>{infoResp.extraInfo.checkMethod}</span>
       </div>
 
       <div className="flex items-center gap-3 col-span-2">
         <span className="text-sm">角色用途</span>
-        <span>多卡点串联与长效验收：母题固定此角色，用于 D15</span>
+        <span>{infoResp.extraInfo.roleDesc}</span>
       </div>
     </div>
   );

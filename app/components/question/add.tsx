@@ -21,7 +21,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useDelayedLoading } from '@/hooks/use-delayed-loading';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { CustomPageSource, CustomUserSource, QuestionRelationType, TextbookFillLevelType } from '@/type/enum';
-import type { Content, CreateQuestionReq, QuestionListResp, QuestionOption } from '@/type/question';
+import type { Content, CreateQuestionReq, Diagnosis, QuestionListResp, QuestionOption } from '@/type/question';
 import type { TextbookFillLevel, TextbookResp } from '@/type/textbook';
 import { useCustomList, useQuestionCates, useQuestionOtherDictList, useTextbooks } from '@/util/fetcher';
 import { httpClient } from '@/util/http';
@@ -73,7 +73,7 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
   }, [isBaseQuestionAdd, textbooks]);
 
   const [addReq, setAddReq] = useState<CreateQuestionReq>(initAddReq);
-  const updateAddReq = (key: keyof CreateQuestionReq, value: number | number[] | string | string[]) => {
+  const updateAddReq = (key: keyof CreateQuestionReq, value: number | number[] | string | string[] | Diagnosis[]) => {
     setAddReq((prev) => ({ ...prev, [key]: value }));
   };
 
@@ -604,13 +604,13 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
           <FieldGroup className="grid grid-cols-4">
             <Field>
               <FieldLabel htmlFor="question-id" className="text-sm">
-                题目ID
+                题目ID（不唯一）
               </FieldLabel>
               <Input
-                value={addReq.questionId}
+                value={addReq.qid}
                 id="question-id"
-                placeholder="S-6.3.12-M-01"
-                onChange={(e) => updateAddReq('questionId', e.target.value)}
+                placeholder="自定义的题目ID比如 S-6.3.12-M-01"
+                onChange={(e) => updateAddReq('qid', e.target.value)}
               />
             </Field>
             <Field>
@@ -618,27 +618,37 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
                 题型码
               </FieldLabel>
               <Input
-                value={addReq.questionCode}
+                value={addReq.code}
                 id="question-code"
-                placeholder="S-6.3.12.1"
-                onChange={(e) => updateAddReq('questionCode', e.target.value)}
+                placeholder="自定义的题型码比如 S-6.3.12.1"
+                onChange={(e) => updateAddReq('code', e.target.value)}
               />
             </Field>
             <Field>
               <FieldLabel htmlFor="question-duration" className="text-sm">
                 预估用时（单位：分钟）<span className="text-destructive">*</span>
               </FieldLabel>
-              <Input value={addReq.duration} id="question-duration" placeholder="6" onChange={(e) => updateAddReq('duration', e.target.value)} />
+              <Input
+                value={addReq.duration}
+                id="question-duration"
+                placeholder="自定义的解题预估用时比如 6"
+                onChange={(e) => updateAddReq('duration', Number(e.target.value))}
+              />
             </Field>
             <Field>
               <FieldLabel htmlFor="question-duration" className="text-sm">
                 教材版本
               </FieldLabel>
-              <Input value={addReq.edition} id="question-duration" placeholder="XJ7A" onChange={(e) => updateAddReq('edition', e.target.value)} />
+              <Input
+                value={addReq.edition}
+                id="question-duration"
+                placeholder="自定义的教材版本比如 XJ7A"
+                onChange={(e) => updateAddReq('edition', e.target.value)}
+              />
             </Field>
           </FieldGroup>
 
-          <FieldGroup className="grid grid-cols-2">
+          <FieldGroup className="grid grid-cols-1">
             <Field>
               <FieldLabel htmlFor="question-main-checkpoint" className="text-sm">
                 主卡点（全题唯一，空格分隔）
@@ -652,18 +662,20 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
             </Field>
             <Field>
               <FieldLabel htmlFor="question-diagnostic-set" className="text-sm">
-                诊断卡点集（空格分隔）
+                诊断卡点集（一行一个）
               </FieldLabel>
-              <Input
-                value={addReq.diagnosisSet}
-                id="question-diagnostic-set"
-                placeholder="KP-121 KP-115 KP-122 KP-009"
-                onChange={(e) => updateAddReq('diagnosisSet', e.target.value)}
+              <Textarea
+                rows={4}
+                value={addReq.diagnosisSet?.join('\n') || ''}
+                placeholder={`每行一个卡点标识，例如：\nKP-121\nKP-115\nKP-122`}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  // 直接按換行符拆分成陣列，保留正常按 Enter 換行的手感
+                  updateAddReq('diagnosisSet', val ? val.split(/\r?\n/) : []);
+                }}
               />
             </Field>
-          </FieldGroup>
 
-          <FieldGroup className="grid grid-cols-1">
             <Field>
               <FieldLabel htmlFor="question-checkpoint" className="text-sm">
                 判题口径
@@ -671,7 +683,7 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
               <Input
                 value={addReq.checkMethod}
                 id="question-checkpoint"
-                placeholder="通过 / 半会 / 不通过（过程缺失判无法判定）"
+                placeholder="自定义的判题口径比如 通过 / 半会 / 不通过（过程缺失判无法判定）"
                 onChange={(e) => updateAddReq('checkMethod', e.target.value)}
               />
             </Field>
@@ -682,7 +694,7 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
               <Input
                 value={addReq.roleDesc}
                 id="question-role"
-                placeholder="多卡点串联与长效验收：母题固定此角色，用于 D15"
+                placeholder="描述题目的角色用途比如 多卡点串联与长效验收：母题固定此角色，用于 D15"
                 onChange={(e) => updateAddReq('roleDesc', e.target.value)}
               />
             </Field>
@@ -872,7 +884,7 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
       </Card>
 
       {/* 五列诊断表 */}
-      <DiagnosisTable />
+      <DiagnosisTable initialData={addReq.diagnosisTab} onChange={(items) => updateAddReq('diagnosisTab', items)} />
 
       {/* 解题分析 */}
       <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">

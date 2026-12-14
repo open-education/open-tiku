@@ -65,7 +65,7 @@ export default function Index({ loaderData }: Route.ComponentProps) {
       {dictListRespErr && <SimpleAlert title="题目标签集合查询出错" message={dictListRespErr.message} />}
 
       <div className="bg-card p-3">
-        <MetaInfo />
+        <MetaInfo infoResp={info} />
       </div>
 
       <div className="bg-card p-3">

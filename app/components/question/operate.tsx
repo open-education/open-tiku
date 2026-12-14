@@ -92,7 +92,7 @@ function QuestionOperateList({ pageSource, baseInfoResp, questionListRespMutate,
     const fullMd = [
       `**题目：** ${baseInfoResp.title}`,
       titleImages.length > 0 ? titleImages.join('\n') : '',
-      opt.length > 0 ? opt.join('\n') : '',
+      opt.length > 0 ? `**选项：** \n${opt.join('\n')}` : '',
       `**参考答案：** ${detail.extraInfo.answer ?? ''}`,
       `**解题分析：** ${detail.extraInfo.analysis?.content ?? ''}`,
       `**解题过程：** ${detail.extraInfo.process?.content ?? ''}`,

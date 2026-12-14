@@ -81,15 +81,25 @@ class HttpClient {
   // 统一处理响应
   private async handleResponse<T = any>(response: Response): Promise<T> {
     if (!response.ok) {
-      console.error(`HTTP error: ${response.status}, body: ${response.body}`);
-      throw new Error(`HTTP error! status: ${response.status}`);
+      const errorText = await response.text().catch(() => '');
+      let errorMsg = errorText;
+
+      try {
+        const errorJson = JSON.parse(errorText) as Partial<ApiResponse<unknown>>;
+        if (errorJson.msg) {
+          errorMsg = errorJson.msg;
+        }
+      } catch {
+        // 非 JSON 格式（如 Actix-web 中间件返回的纯文本 "Too Many Requests"），直接保留 errorText
+      }
+      throw new Error(`请求发生错误 [${response.status}] ${errorMsg || response.statusText}`);
     }
 
     const apiResponse = (await response.json()) as ApiResponse<T>;
     if (apiResponse.code !== 0) {
       throw new Error(apiResponse.msg || 'Request failed');
     }
-    return apiResponse.data as T;
+    return apiResponse.data;
   }
 }
 

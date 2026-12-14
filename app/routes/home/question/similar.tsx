@@ -212,7 +212,7 @@ export default function Index({ loaderData }: Route.ComponentProps) {
                   <span className="text-xs font-medium text-amber-800/75 dark:text-amber-300/80">知识树顶层原型题</span>
                 </div>
 
-                <div className="line-clamp-4">
+                <div>
                   <TitleShow title={baseResp?.baseInfo.title || ''} comment={''} />
                 </div>
               </div>
@@ -257,7 +257,7 @@ export default function Index({ loaderData }: Route.ComponentProps) {
                   </span>
                 </div>
 
-                <div className="line-clamp-4">
+                <div>
                   <TitleShow title={infoResp?.baseInfo.title || ''} comment={''} />
                 </div>
               </div>
