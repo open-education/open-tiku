@@ -70,7 +70,7 @@ const similarGroups = [
   },
   {
     key: 'extended',
-    label: '扩展变式',
+    label: '拓展变式',
     subLabel: '跨模块综合压轴挑战',
     icon: Sparkles,
     accentText: 'text-purple-600 dark:text-purple-400',
@@ -305,13 +305,14 @@ export default function Index({ loaderData }: Route.ComponentProps) {
                       <Icon className="h-4 w-4" />
                     </div>
 
-                    <div>
+                    <div className="space-y-2">
                       <div className="flex items-center gap-2.5">
                         <h4 className="text-sm font-semibold text-foreground">{group.label}</h4>
-                        <Badge variant="secondary" className={`border-0 font-mono text-xs font-semibold ${group.badgeBg}`}>
+                        <Badge variant="secondary" className={`border-0 text-xs font-semibold tabular-nums ${group.badgeBg}`}>
                           {items.length} 题
                         </Badge>
                       </div>
+
                       <p className="mt-0.5 text-xs text-muted-foreground">{group.subLabel}</p>
                     </div>
                   </div>
