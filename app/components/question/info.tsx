@@ -51,8 +51,8 @@ function AnswerInfo({ infoResp }: AnswerInfoProps) {
                   </TableCell>
                 </TableRow>
               )}
-              {infoResp.extraInfo.diagnosisTab?.map((item) => (
-                <TableRow>
+              {infoResp.extraInfo.diagnosisTab?.map((item, index) => (
+                <TableRow key={index}>
                   <TableCell>{item.check}</TableCell>
                   <TableCell>{item.step}</TableCell>
                   <TableCell>{item.code}</TableCell>
@@ -78,7 +78,7 @@ function AnswerInfo({ infoResp }: AnswerInfoProps) {
       <div className="space-y-1">
         <div className="flex items-center gap-1.5 font-bold text-violet-600">
           <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
-          解题过程
+          作答参考
         </div>
         <div className="pl-3 text-slate-700">
           <SimpleFullContent content={extraInfo.process?.content || ''} />

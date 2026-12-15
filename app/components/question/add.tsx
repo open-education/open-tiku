@@ -1,50 +1,32 @@
 import { SimpleAlert } from '@/components/common/alert';
 import { FileUpload } from '@/components/common/file';
-import { ImageAdd } from '@/components/common/image';
 import { Loading } from '@/components/common/load';
-import { ChapterDropdownNav } from '@/components/common/nav';
 import { ParseQuestion } from '@/components/common/text';
 import { QuickToolList } from '@/components/common/tool';
+import { Analysis } from '@/components/question/add/analysis';
+import { Answer } from '@/components/question/add/answer';
 import { DiagnosisTable } from '@/components/question/add/diagnosis';
+import { MetaInfo } from '@/components/question/add/meta-info';
+import { Option } from '@/components/question/add/option';
+import { Process } from '@/components/question/add/process';
+import { Remark } from '@/components/question/add/remark';
+import { Setting } from '@/components/question/add/setting';
+import { Stem } from '@/components/question/add/stem';
+import { StepTip } from '@/components/question/add/step-tip';
 import { PreviewInfo } from '@/components/question/list';
-import { MultiTagSelect, TypeSelect } from '@/components/question/tag';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
-import { Separator } from '@/components/ui/separator';
-import { Textarea } from '@/components/ui/textarea';
 import { useDelayedLoading } from '@/hooks/use-delayed-loading';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { CustomPageSource, CustomUserSource, QuestionRelationType, TextbookFillLevelType } from '@/type/enum';
-import type { Content, CreateQuestionReq, Diagnosis, QuestionListResp, QuestionOption } from '@/type/question';
+import type { Content, CreateQuestionReq, Diagnosis, QuestionListResp, Step } from '@/type/question';
 import type { TextbookFillLevel, TextbookResp } from '@/type/textbook';
 import { useCustomList, useQuestionCates, useQuestionOtherDictList, useTextbooks } from '@/util/fetcher';
 import { httpClient } from '@/util/http';
 import { CustomUtil, ObjectUtil, TextbookUtil } from '@/util/object';
-import { StringConst, StringUtil } from '@/util/string';
+import { StringUtil } from '@/util/string';
 import { getUserInfo } from '@/util/user';
-import {
-  BookOpen,
-  Brain,
-  FileCodeCorner,
-  FileImage,
-  FileText,
-  Footprints,
-  ListChecks,
-  MessageSquare,
-  NotebookPen,
-  Plus,
-  Save,
-  Send,
-  Settings2,
-  Trash2,
-  Wand2,
-} from 'lucide-react';
+import { FileImage, NotebookPen, Save, Send } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
@@ -73,7 +55,7 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
   }, [isBaseQuestionAdd, textbooks]);
 
   const [addReq, setAddReq] = useState<CreateQuestionReq>(initAddReq);
-  const updateAddReq = (key: keyof CreateQuestionReq, value: number | number[] | string | string[] | Diagnosis[]) => {
+  const updateAddReq = (key: keyof CreateQuestionReq, value: number | number[] | string | string[] | Diagnosis[] | Content | Step[]) => {
     setAddReq((prev) => ({ ...prev, [key]: value }));
   };
 
@@ -171,6 +153,13 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
     // 填充的字段如下赋值
     setAddReq((prev) => ({
       ...prev,
+      ['qid']: fillReq.qid || '',
+      ['code']: fillReq.code || '',
+      ['duration']: fillReq.duration || 0,
+      ['edition']: fillReq.edition || '',
+      ['mainCheckpoint']: fillReq.mainCheckpoint || '',
+      ['diagnosisSet']: fillReq.diagnosisSet || [],
+      ['roleDesc']: fillReq.roleDesc || '',
       ['title']: fillReq.title,
       ['options']: fillReq.options || [],
       ['difficultyLevel']: Number(fillReq.difficultyLevel),
@@ -180,6 +169,7 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
       ['questionDimensionIds']: fillReq.questionDimensionIds || [],
       ['sceneIds']: fillReq.sceneIds || [],
       ['mistakeTipIds']: fillReq.mistakeTipIds || [],
+      ['diagnosisTab']: fillReq.diagnosisTab || [],
       ['answer']: fillReq.answer || '',
       ['analysis']: fillReq.analysis || {
         content: '',
@@ -197,96 +187,6 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
   const [approving, setApproving] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [addWarnInfo, setAddWarnInfo] = useState<React.ReactNode>('');
-
-  // 更新解题分析和解题过程
-  const updateContent = (field: 'analysis' | 'process', key: keyof Content, value: string | string[]) => {
-    setAddReq((prev) => ({
-      ...prev,
-      [field]: {
-        ...((prev[field] as Content) || {}),
-        [key]: value,
-      },
-    }));
-  };
-
-  // 添加选项
-  const addOption = () => {
-    const current = addReq.options || [];
-    const newLabel = String.fromCharCode(65 + current.length);
-    setAddReq((prev) => ({
-      ...prev,
-      options: [...current, { label: newLabel, content: '', images: [], order: current.length }],
-    }));
-  };
-
-  // 移除选项
-  const removeOption = (index: number) => {
-    setAddReq((prev) => ({
-      ...prev,
-      options: prev.options?.filter((_, i) => i !== index) || [],
-    }));
-  };
-
-  // 更新选项
-  const updateOption = (index: number, field: keyof QuestionOption, value: string | string[] | number) => {
-    setAddReq((prev) => {
-      const newOptions = [...(prev.options || [])];
-      newOptions[index] = { ...newOptions[index], [field]: value };
-      return { ...prev, options: newOptions };
-    });
-  };
-
-  // 步骤逻辑
-  const addStep = () => {
-    const current = addReq.steps || [];
-    setAddReq((prev) => ({
-      ...prev,
-      steps: [...current, { id: current.length + 1, content: '' }],
-    }));
-  };
-  const removeStep = (index: number) => {
-    setAddReq((prev) => ({
-      ...prev,
-      steps: prev.steps?.filter((_, i) => i !== index) || [],
-    }));
-  };
-  const updateStep = (index: number, content: string) => {
-    setAddReq((prev) => {
-      const newSteps = [...(prev.steps || [])];
-      newSteps[index] = { ...newSteps[index], content };
-      return { ...prev, steps: newSteps };
-    });
-  };
-
-  // 图片增删简写
-  const addImageToField = (field: 'images' | 'analysis.images' | 'process.images', url: string) => {
-    if (field === 'images') setAddReq((p) => ({ ...p, images: [...(p.images || []), url] }));
-    else if (field === 'analysis.images') {
-      const current = (addReq.analysis?.images as string[]) || [];
-      updateContent('analysis', 'images', [...current, url]);
-    } else {
-      const current = (addReq.process?.images as string[]) || [];
-      updateContent('process', 'images', [...current, url]);
-    }
-  };
-  const removeImageFromField = (field: 'images' | 'analysis.images' | 'process.images', index: number) => {
-    if (field === 'images') setAddReq((p) => ({ ...p, images: p.images?.filter((_, i) => i !== index) || [] }));
-    else if (field === 'analysis.images') {
-      const current = (addReq.analysis?.images as string[]) || [];
-      updateContent(
-        'analysis',
-        'images',
-        current.filter((_, i) => i !== index),
-      );
-    } else {
-      const current = (addReq.process?.images as string[]) || [];
-      updateContent(
-        'process',
-        'images',
-        current.filter((_, i) => i !== index),
-      );
-    }
-  };
 
   // 提交, 如果是编辑实际上要刷新列表页面
   const handleAddSubmit = (status: number) => {
@@ -408,611 +308,45 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
   const leftContent = (
     <>
       {/* 基础信息 */}
-      <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <Settings2 className="w-5 h-5 text-primary" />
-            <CardTitle className="text-sm font-semibold">基础设置</CardTitle>
-          </div>
-          <CardDescription>配置题目所属题型, 题目类型, 标签, 原创者名称, 来源和难度系数</CardDescription>
-        </CardHeader>
-        <Separator />
-        <CardContent>
-          <div className="text-sm flex flex-col gap-3">
-            {/* 选择前5层级 */}
-            <div className="flex items-center gap-1">
-              <div className="w-[6em] shrink-0 whitespace-nowrap">
-                知识点/章节:<span className="text-destructive">*</span>
-              </div>
-              <div className="min-w-0 flex-1">
-                <ChapterDropdownNav
-                  textbooks={textbooks}
-                  onSelect={(selectedItems: TextbookResp[]) => {
-                    TextbookUtil.textbookPathUpdate(selectedItems, undefined, setFiveLevelId, setTwoLevelId);
-                  }}
-                  defaultSelectedKeys={fillLevel.fiveLevelKeys}
-                  placeholder="请选择知识点/章节"
-                  disable={!isBaseQuestionAdd}
-                />
-              </div>
-            </div>
-
-            {/* 根据前5层级选择后3层级 */}
-            <div className="flex items-center gap-1">
-              <div className="w-[6em] shrink-0 whitespace-nowrap">
-                题型分类:<span className="text-destructive">*</span>
-              </div>
-              <div className="min-w-0 flex-1">
-                <ChapterDropdownNav
-                  textbooks={questionCates}
-                  onSelect={(selectedItems: TextbookResp[]) => {
-                    if (!selectedItems) {
-                      updateAddReq('questionCateId', 0);
-                      return;
-                    }
-
-                    const current: TextbookResp = selectedItems[selectedItems.length - 1];
-                    // 必须选择题型
-                    if (current.tableName !== StringConst.questionCateTableName) {
-                      updateAddReq('questionCateId', 0);
-                      return;
-                    }
-
-                    updateAddReq('questionCateId', current.id);
-                  }}
-                  defaultSelectedKeys={fillLevel.eightLevelKeys}
-                  placeholder="请选择题型"
-                  disable={!isBaseQuestionAdd}
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <div className="w-[6em] shrink-0 whitespace-nowrap">
-                题目类型:<span className="text-destructive">*</span>
-              </div>
-              <div className="min-w-0 flex-1">
-                <TypeSelect
-                  options={otherDictListRecord.questionTypes}
-                  value={addReq.questionTypeId}
-                  onSelect={(val) => {
-                    updateAddReq('questionTypeId', val);
-                    setIsChoice(otherDictListRecord.questionTypeDict[val]?.isSelect);
-                  }}
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <div className="w-[6em] shrink-0 whitespace-nowrap">题目标签:</div>
-              <div className="min-w-0 flex-1">
-                <MultiTagSelect
-                  options={otherDictListRecord.questionTags}
-                  value={addReq.questionTagIds ?? []}
-                  onChange={(val) => updateAddReq('questionTagIds', val)}
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <div className="w-[6em] shrink-0 whitespace-nowrap">
-                难度:<span className="text-destructive">*</span>
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap gap-4">
-                  {StringConst.difficultyLevelList.map(({ value: optionValue, label }) => (
-                    <Button
-                      key={optionValue}
-                      className="text-sm md:text-sm w-10 text-center"
-                      type="button"
-                      variant={addReq.difficultyLevel === optionValue ? 'default' : 'outline'}
-                      onClick={() => updateAddReq('difficultyLevel', optionValue)}
-                    >
-                      {label}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <div className="w-[6em] shrink-0 whitespace-nowrap">
-                分层体系:<span className="text-destructive">*</span>
-              </div>
-              <div className="min-w-0 flex-1">
-                <TypeSelect
-                  options={otherDictListRecord.questionLevels}
-                  value={addReq.levelId || 0}
-                  onSelect={(val) => {
-                    updateAddReq('levelId', val);
-                  }}
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <div className="w-[6em] shrink-0 whitespace-nowrap">核心素养:</div>
-              <div className="min-w-0 flex-1">
-                <MultiTagSelect
-                  options={otherDictListRecord.questionDimensions}
-                  value={addReq.questionDimensionIds ?? []}
-                  onChange={(val) => updateAddReq('questionDimensionIds', val)}
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <div className="w-[6em] shrink-0 whitespace-nowrap">适用场景:</div>
-              <div className="min-w-0 flex-1">
-                <MultiTagSelect
-                  options={otherDictListRecord.questionScenes}
-                  value={addReq.sceneIds ?? []}
-                  onChange={(val) => updateAddReq('sceneIds', val)}
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <div className="w-[6em] shrink-0 whitespace-nowrap">常见错误:</div>
-              <div className="min-w-0 flex-1">
-                <MultiTagSelect
-                  options={otherDictListRecord.questionMistakeTips}
-                  value={addReq.mistakeTipIds ?? []}
-                  onChange={(val) => updateAddReq('mistakeTipIds', val)}
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <div className="w-[6em] shrink-0 whitespace-nowrap">创作者:</div>
-              <div className="min-w-0 flex-1">
-                <Input
-                  id="originalName"
-                  value={addReq.originalName}
-                  onChange={(e) => updateAddReq('originalName', e.target.value)}
-                  placeholder="请输入原创者代号, 不要填写真实信息, 保护他人隐私"
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1">
-              <div className="w-[6em] shrink-0 whitespace-nowrap">来源:</div>
-              <div className="min-w-0 flex-1">
-                <Input
-                  id="source"
-                  value={addReq.source}
-                  onChange={(e) => updateAddReq('source', e.target.value)}
-                  placeholder="请输入题目来源, 标注版权信息"
-                />
-              </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <Setting
+        addReq={addReq}
+        updateAddReq={updateAddReq}
+        textbooks={textbooks}
+        questionCates={questionCates}
+        fillLevel={fillLevel}
+        setFiveLevelId={setFiveLevelId}
+        setTwoLevelId={setTwoLevelId}
+        isBaseQuestionAdd={isBaseQuestionAdd}
+        otherDictListRecord={otherDictListRecord}
+        setIsChoice={setIsChoice}
+      />
 
       {/* 元数据信息 */}
-      <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <FileCodeCorner className="w-5 h-5 text-primary" />
-            <CardTitle className="text-sm font-semibold">元数据</CardTitle>
-          </div>
-          <CardDescription>题目元数据维护</CardDescription>
-        </CardHeader>
-        <Separator />
-        <CardContent className="space-y-3">
-          <FieldGroup className="grid grid-cols-4">
-            <Field>
-              <FieldLabel htmlFor="question-id" className="text-sm">
-                题目ID（不唯一）
-              </FieldLabel>
-              <Input
-                value={addReq.qid}
-                id="question-id"
-                placeholder="自定义的题目ID比如 S-6.3.12-M-01"
-                onChange={(e) => updateAddReq('qid', e.target.value)}
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="question-code" className="text-sm">
-                题型码
-              </FieldLabel>
-              <Input
-                value={addReq.code}
-                id="question-code"
-                placeholder="自定义的题型码比如 S-6.3.12.1"
-                onChange={(e) => updateAddReq('code', e.target.value)}
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="question-duration" className="text-sm">
-                预估用时（单位：分钟）<span className="text-destructive">*</span>
-              </FieldLabel>
-              <Input
-                value={addReq.duration}
-                id="question-duration"
-                placeholder="自定义的解题预估用时比如 6"
-                onChange={(e) => updateAddReq('duration', Number(e.target.value))}
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="question-duration" className="text-sm">
-                教材版本
-              </FieldLabel>
-              <Input
-                value={addReq.edition}
-                id="question-duration"
-                placeholder="自定义的教材版本比如 XJ7A"
-                onChange={(e) => updateAddReq('edition', e.target.value)}
-              />
-            </Field>
-          </FieldGroup>
-
-          <FieldGroup className="grid grid-cols-1">
-            <Field>
-              <FieldLabel htmlFor="question-main-checkpoint" className="text-sm">
-                主卡点（全题唯一，空格分隔）
-              </FieldLabel>
-              <Input
-                value={addReq.mainCheckPoint}
-                id="question-main-checkpoint"
-                placeholder="KP-121 综合题解析式连带出错"
-                onChange={(e) => updateAddReq('mainCheckPoint', e.target.value)}
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="question-diagnostic-set" className="text-sm">
-                诊断卡点集（一行一个）
-              </FieldLabel>
-              <Textarea
-                rows={4}
-                value={addReq.diagnosisSet?.join('\n') || ''}
-                placeholder={`每行一个卡点标识，例如：\nKP-121\nKP-115\nKP-122`}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  // 直接按換行符拆分成陣列，保留正常按 Enter 換行的手感
-                  updateAddReq('diagnosisSet', val ? val.split(/\r?\n/) : []);
-                }}
-              />
-            </Field>
-
-            <Field>
-              <FieldLabel htmlFor="question-checkpoint" className="text-sm">
-                判题口径
-              </FieldLabel>
-              <Input
-                value={addReq.checkMethod}
-                id="question-checkpoint"
-                placeholder="自定义的判题口径比如 通过 / 半会 / 不通过（过程缺失判无法判定）"
-                onChange={(e) => updateAddReq('checkMethod', e.target.value)}
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="question-role" className="text-sm">
-                角色用途
-              </FieldLabel>
-              <Input
-                value={addReq.roleDesc}
-                id="question-role"
-                placeholder="描述题目的角色用途比如 多卡点串联与长效验收：母题固定此角色，用于 D15"
-                onChange={(e) => updateAddReq('roleDesc', e.target.value)}
-              />
-            </Field>
-          </FieldGroup>
-        </CardContent>
-      </Card>
+      <MetaInfo addReq={addReq} updateAddReq={updateAddReq} />
 
       {/* 题干 */}
-      <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-primary" />
-            <CardTitle className="text-sm font-semibold">题干</CardTitle>
-          </div>
-          <CardDescription>题目正文, 补充说明与相关图片</CardDescription>
-        </CardHeader>
-        <Separator />
-        <CardContent>
-          <div className="space-y-2">
-            <Label htmlFor="title" className="text-sm">
-              题干内容 <span className="text-destructive">*</span>
-            </Label>
-            <Textarea
-              id="title"
-              className="min-h-25 resize-y"
-              value={addReq.title || ''}
-              onChange={(e) => updateAddReq('title', e.target.value)}
-              placeholder="输入题目正文..."
-            />
-          </div>
-          <div className="space-y-2 mt-3">
-            <Label htmlFor="comment" className="text-sm">
-              补充说明
-            </Label>
-            <Textarea
-              id="comment"
-              className="min-h-15 resize-y"
-              value={addReq.comment || ''}
-              onChange={(e) => updateAddReq('comment', e.target.value)}
-              placeholder="例如：题目背景、特殊约束等"
-            />
-          </div>
-
-          {/* 图片列表 */}
-          <ImageAdd
-            name="题干图片"
-            images={addReq.images || []}
-            add={() => {
-              addImageToField('images', '');
-            }}
-            update={(idx, val) => {
-              const newImages = [...(addReq.images || [])];
-              newImages[idx] = val;
-              updateAddReq('images', newImages);
-            }}
-            remove={(idx) => {
-              removeImageFromField('images', idx);
-            }}
-          />
-        </CardContent>
-      </Card>
+      <Stem addReq={addReq} updateAddReq={updateAddReq} />
 
       {/* 选项 (条件渲染) */}
-      {isChoice && (
-        <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <ListChecks className="w-5 h-5 text-primary" />
-              <CardTitle className="text-sm font-semibold">选项设置</CardTitle>
-              <Badge variant="secondary" className="font-normal">
-                选择题
-              </Badge>
-            </div>
-            <CardDescription>配置选项内容和布局</CardDescription>
-          </CardHeader>
-          <Separator />
-          <CardContent>
-            {/* 布局切换 */}
-            <div className="flex items-center gap-6 bg-muted/30 rounded-lg p-2 px-4 w-fit">
-              <span className="text-sm">选项布局</span>
-              <RadioGroup
-                value={addReq.optionsLayout}
-                onValueChange={(val) => updateAddReq('optionsLayout', val)}
-                defaultValue={addReq.optionsLayout || 1}
-                className="flex gap-4 w-fit"
-              >
-                {StringConst.selectLayoutList.map(({ id, value, label }) => (
-                  <div key={id} className="flex items-center gap-2">
-                    <RadioGroupItem value={value} id={id} className="text-sm" />
-                    <Label htmlFor={id}>{label}</Label>
-                  </div>
-                ))}
-              </RadioGroup>
-            </div>
-
-            {/* 选项列表 */}
-            <div className="space-y-3">
-              {(addReq.options || []).map((opt, optIdx) => (
-                <div key={optIdx} className="bg-muted/10 border rounded-xl p-5 space-y-3 relative transition-all hover:border-primary/20">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-sm font-bold text-primary">
-                        {opt.label}
-                      </div>
-                      <span className="text-sm text-muted-foreground">选项 {optIdx + 1}</span>
-                    </div>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      className="text-sm md:text-sm text-destructive hover:text-destructive h-8 px-2"
-                      onClick={() => removeOption(optIdx)}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
-                  </div>
-
-                  <Textarea
-                    value={opt.content}
-                    onChange={(e) => updateOption(optIdx, 'content', e.target.value)}
-                    placeholder="输入选项内容"
-                    className="min-h-15 bg-background/60"
-                  />
-
-                  {/* 选项内图片 */}
-                  <ImageAdd
-                    name="选项图片"
-                    images={opt.images || []}
-                    add={() => {
-                      updateOption(optIdx, 'images', [...(opt.images || []), '']);
-                    }}
-                    update={(idx, val) => {
-                      const newImages = [...(opt.images || [])];
-                      newImages[idx] = val;
-                      updateOption(optIdx, 'images', newImages);
-                    }}
-                    remove={(idx) => {
-                      const newImages = (opt.images || []).filter((_, i) => i !== idx);
-                      updateOption(optIdx, 'images', newImages);
-                    }}
-                  />
-                </div>
-              ))}
-              <Button type="button" variant="outline" className="w-full border-dashed h-11 gap-2" onClick={addOption}>
-                <Plus className="w-4 h-4" /> 添加选项
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      )}
+      {isChoice && <Option addReq={addReq} updateAddReq={updateAddReq} />}
 
       {/* 答案与知识点 */}
-      <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-primary" />
-            <CardTitle className="text-sm font-semibold">答案与知识点</CardTitle>
-          </div>
-        </CardHeader>
-        <Separator />
-        <CardContent>
-          <div className="space-y-2 md:col-span-2">
-            <Label htmlFor="answer" className="text-sm">
-              参考答案
-            </Label>
-            <Textarea
-              id="answer"
-              className="min-h-17.5"
-              value={addReq.answer || ''}
-              onChange={(e) => updateAddReq('answer', e.target.value)}
-              placeholder="输入参考答案"
-            />
-          </div>
-
-          <div className="mt-3 space-y-2 md:col-span-2">
-            <Label htmlFor="knowledge" className="text-sm">
-              涉及知识点
-            </Label>
-            <Textarea
-              id="knowledge"
-              className="min-h-17.5"
-              value={addReq.knowledge || ''}
-              onChange={(e) => updateAddReq('knowledge', e.target.value)}
-              placeholder="输入知识点，多个可用逗号分隔"
-            />
-          </div>
-        </CardContent>
-      </Card>
+      <Answer addReq={addReq} updateAddReq={updateAddReq} />
 
       {/* 五列诊断表 */}
-      <DiagnosisTable initialData={addReq.diagnosisTab} onChange={(items) => updateAddReq('diagnosisTab', items)} />
+      <DiagnosisTable value={addReq.diagnosisTab || []} onChange={(items) => updateAddReq('diagnosisTab', items)} />
 
       {/* 解题分析 */}
-      <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <Brain className="w-5 h-5 text-primary" />
-            <CardTitle className="text-sm font-semibold">解题分析</CardTitle>
-          </div>
-        </CardHeader>
-        <Separator />
-        <CardContent>
-          <Textarea
-            value={addReq.analysis?.content || ''}
-            onChange={(e) => updateContent('analysis', 'content', e.target.value)}
-            placeholder="详细的解题分析..."
-            className="min-h-20"
-          />
+      <Analysis value={addReq.analysis || { content: '' }} onChange={(val) => updateAddReq('analysis', val)} />
 
-          <ImageAdd
-            name="分析图片"
-            images={addReq.analysis?.images || []}
-            add={() => {
-              addImageToField('analysis.images', '');
-            }}
-            update={(idx, val) => {
-              const current = (addReq.analysis?.images as string[]) || [];
-              const newImages = [...current];
-              newImages[idx] = val;
-              updateContent('analysis', 'images', newImages);
-            }}
-            remove={(idx) => {
-              removeImageFromField('analysis.images', idx);
-            }}
-          />
-        </CardContent>
-      </Card>
-
-      {/* 解题过程 */}
-      <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <Wand2 className="w-5 h-5 text-primary" />
-            <CardTitle className="text-sm font-semibold">解题过程</CardTitle>
-          </div>
-        </CardHeader>
-        <Separator />
-        <CardContent>
-          <Textarea
-            value={addReq.process?.content || ''}
-            onChange={(e) => updateContent('process', 'content', e.target.value)}
-            placeholder="详细的解题步骤过程..."
-            className="min-h-20"
-          />
-
-          <ImageAdd
-            name="过程图片"
-            images={addReq.process?.images || []}
-            add={() => {
-              addImageToField('process.images', '');
-            }}
-            update={(idx, val) => {
-              const current = (addReq.process?.images as string[]) || [];
-              const newImages = [...current];
-              newImages[idx] = val;
-              updateContent('process', 'images', newImages);
-            }}
-            remove={(idx) => {
-              removeImageFromField('process.images', idx);
-            }}
-          />
-        </CardContent>
-      </Card>
+      {/* 作答参考 */}
+      <Process value={addReq.process || { content: '' }} onChange={(val) => updateAddReq('process', val)} />
 
       {/* 步骤提示 */}
-      <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <Footprints className="w-5 h-5 text-primary" />
-            <CardTitle className="text-sm font-semibold">解题步骤提示</CardTitle>
-          </div>
-          <CardDescription>分步骤引导学生思考</CardDescription>
-        </CardHeader>
-        <Separator />
-        <CardContent>
-          {(addReq.steps || []).map((step, idx) => (
-            <div key={idx} className="flex items-start gap-3 bg-muted/10 rounded-lg p-4 border border-border/40">
-              <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 shrink-0 mt-1">{step.id}</div>
-              <Textarea
-                value={step.content}
-                onChange={(e) => updateStep(idx, e.target.value)}
-                placeholder={`输入第 ${step.id} 步提示内容`}
-                className="min-h-12.5 bg-background/60 flex-1"
-              />
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 text-destructive hover:text-destructive shrink-0 mt-1"
-                onClick={() => removeStep(idx)}
-              >
-                <Trash2 className="w-4 h-4" />
-              </Button>
-            </div>
-          ))}
-          <Button type="button" variant="outline" className="w-full border-dashed h-11 gap-2" onClick={addStep}>
-            <Plus className="w-4 h-4" /> 添加步骤
-          </Button>
-        </CardContent>
-      </Card>
+      <StepTip value={addReq.steps || []} onChange={(val) => updateAddReq('steps', val)} />
 
       {/* 备注 */}
-      <Card className="shadow-sm hover:shadow-md transition-shadow duration-200 border-border/40">
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <MessageSquare className="w-5 h-5 text-primary" />
-            <CardTitle className="text-sm font-semibold">易错备注</CardTitle>
-          </div>
-        </CardHeader>
-        <Separator />
-        <CardContent>
-          <Textarea
-            value={addReq.remark || ''}
-            onChange={(e) => updateAddReq('remark', e.target.value)}
-            placeholder="例如：易错题型、解题技巧提醒等"
-            className="min-h-17.5"
-          />
-        </CardContent>
-      </Card>
+      <Remark value={addReq.remark || ''} onChange={(val) => updateAddReq('remark', val)} />
     </>
   );
 
@@ -1045,11 +379,11 @@ export default function Add({ initAddReq, questionListRespMutate }: AddProps) {
     </div>
   ) : (
     <ResizablePanelGroup orientation="horizontal" className="border bg-background">
-      <ResizablePanel defaultSize="65%">
+      <ResizablePanel defaultSize="50%">
         <div className="space-y-3 mr-1.5">{leftContent}</div>
       </ResizablePanel>
       <ResizableHandle withHandle />
-      <ResizablePanel defaultSize="35%">
+      <ResizablePanel defaultSize="50%">
         <div className="p-3 bg-card ml-1.5">{rightContent}</div>
       </ResizablePanel>
     </ResizablePanelGroup>

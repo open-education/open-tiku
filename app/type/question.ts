@@ -148,7 +148,7 @@ export interface CreateQuestionReq {
   qid?: string; // 题目标识
   code?: string; // 题目标识
   duration: number; // 预估用时分钟
-  mainCheckPoint?: string; // 主卡点
+  mainCheckpoint?: string; // 主卡点
   diagnosisSet?: string[]; // 卡点合集
   checkMethod?: string; // 判断口径
   roleDesc?: string; // 角色用途
