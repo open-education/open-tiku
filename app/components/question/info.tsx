@@ -54,10 +54,14 @@ function AnswerInfo({ infoResp }: AnswerInfoProps) {
               {infoResp.extraInfo.diagnosisTab?.map((item, index) => (
                 <TableRow key={index}>
                   <TableCell>{item.check}</TableCell>
-                  <TableCell>{item.step}</TableCell>
+                  <TableCell>
+                    <SimpleFullContent content={item.step} />
+                  </TableCell>
                   <TableCell>{item.code}</TableCell>
                   <TableCell>{item.name}</TableCell>
-                  <TableCell>{item.hint}</TableCell>
+                  <TableCell>
+                    <SimpleFullContent content={item.hint} />
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
