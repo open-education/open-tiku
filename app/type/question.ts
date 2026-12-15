@@ -104,7 +104,7 @@ export interface QuestionListResp {
 
 // 题目其它信息返回
 export interface QuestionExtraInfoResp {
-  mainCheckPoint?: string; // 主卡点
+  mainCheckpoint?: string; // 主卡点
   diagnosisSet?: string[]; // 卡点合集
   checkMethod?: string; // 判断口径
   roleDesc?: string; // 角色用途

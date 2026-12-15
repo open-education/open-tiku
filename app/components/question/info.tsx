@@ -135,7 +135,7 @@ function MetaInfo({ infoResp }: MetaInfoProps) {
 
       <div className="flex items-center gap-3 col-span-2">
         <span className="text-sm">主卡点（全题唯一）</span>
-        <span>{infoResp.extraInfo.mainCheckPoint}</span>
+        <span>{infoResp.extraInfo.mainCheckpoint}</span>
       </div>
 
       <div className="flex items-center gap-3 col-span-2">
