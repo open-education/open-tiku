@@ -115,6 +115,7 @@ export default function QuestionSearchList({
         }}
         defaultSelectedKeys={fillLevel.eightLevelKeys}
         maxDepth={3}
+        maxHighClassName=""
       />
     </div>
   );

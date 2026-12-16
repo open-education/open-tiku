@@ -242,6 +242,7 @@ interface TreeCheckboxProps {
   onSelect?: (selectedItems: CheckboxTreeNode[]) => void;
   defaultSelectedKeys?: string[];
   maxDepth?: number; // 保留，让使用者控制深度
+  maxHighClassName?: string; // 内容体最大高度样式
 }
 
 // 树节点渲染函数 - 完全展开版本
@@ -328,7 +329,13 @@ const renderTreeNodes = (
 };
 
 // 属性多选择树形组件 - 完全展开版本
-function ChapterTreeCheckboxNav({ textbooks, onSelect, defaultSelectedKeys = EMPTY_KEYS, maxDepth = 5 }: TreeCheckboxProps) {
+function ChapterTreeCheckboxNav({
+  textbooks,
+  onSelect,
+  defaultSelectedKeys = EMPTY_KEYS,
+  maxDepth = 5,
+  maxHighClassName = 'max-h-150',
+}: TreeCheckboxProps) {
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(() => new Set(defaultSelectedKeys));
   const [expandedKeys, setExpandedKeys] = useState<Set<string>>(new Set());
 
@@ -519,7 +526,7 @@ function ChapterTreeCheckboxNav({ textbooks, onSelect, defaultSelectedKeys = EMP
 
       {/* 树形结构 */}
       {textbooks.length > 0 && (
-        <div className="border p-2 max-h-150 overflow-y-auto">
+        <div className={cn('border p-2 overflow-y-auto', maxHighClassName)}>
           {renderTreeNodes(
             textbooks,
             0,

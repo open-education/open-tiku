@@ -27,7 +27,7 @@ pnpm install
 开发环境 Caddyfile 配置, 按照自己系统的规范添加如下内容即可，本地不需要 https 域名证书指定 80 端口访问或者自行适配即可
 
 ```bash
-[zhangguangxun@b760m open-tiku]$ cat /etc/caddy/conf.d/tiku
+[*@b760m open-tiku]$ cat /etc/caddy/conf.d/tiku
 tiku.test:80 {
     encode zstd gzip
 
@@ -44,7 +44,7 @@ tiku.test:80 {
 本地域名解析
 
 ```bash
-[zhangguangxun@b760m open-tiku]$ cat /etc/hosts
+[*@b760m open-tiku]$ cat /etc/hosts
 # Static table lookup for hostnames.
 # See hosts(5) for details.
 127.0.0.1        localhost
@@ -52,7 +52,7 @@ tiku.test:80 {
 
 # add tiku domain
 127.0.0.1 tiku.test
-[zhangguangxun@b760m open-tiku]$
+[*@b760m open-tiku]$
 ```
 
 开发环境的端口配置在文件 `vite.config.ts` 中自行调整
@@ -123,11 +123,11 @@ sh deploy.sh -v v0.0.1-beta
 
 目前没有提供静态文件资源服务, 后端其实有对应的 api 接口读取这些资源, 现在已调整为 软链接 的方式访问这些资源, 本地和线上首次初始化时需要自己手动创建软链接
 
-比如你的存储路径是 `/Users/zhangguangxun/Public/meta/`, 当前目录在项目的 `public` 目录, 将这两个文件夹名称软连接到 `public` 即可
+比如你的存储路径是 `/Users/*/Public/meta/`, 当前目录在项目的 `public` 目录, 将这两个文件夹名称软连接到 `public` 即可
 
 ```bash
-% ln -s /Users/zhangguangxun/Public/meta/files .
-% ln -s /Users/zhangguangxun/Public/meta/images .
+% ln -s /Users/*/Public/meta/files .
+% ln -s /Users/*/Public/meta/images .
 ```
 
 本地 `images` 图片资源存储目录和 `files` 文件资源存储目录不限制存储位置, 构建会删除该部分的内容
@@ -135,32 +135,31 @@ sh deploy.sh -v v0.0.1-beta
 开发根据自己的情况创建类似的软链接即可, 实际存储目录调整为自己的机器路径
 
 ```bash
-[zhangguangxun@b760m open-tiku]$ cd public/
-[zhangguangxun@b760m public]$ ls -ahl
+[*@b760m open-tiku]$ cd public/
+[*@b760m public]$ ls -ahl
 total 24K
-drwxr-xr-x 1 zhangguangxun zhangguangxun  44 Jun  3 19:30 .
-drwxr-xr-x 1 zhangguangxun zhangguangxun 430 Jun  3 18:24 ..
--rw-r--r-- 1 zhangguangxun zhangguangxun 15K Jan 13 11:41 favicon.ico
-lrwxrwxrwx 1 zhangguangxun zhangguangxun  19 Jun  3 19:30 files -> /var/www/meta/files
-lrwxrwxrwx 1 zhangguangxun zhangguangxun  20 Jun  3 19:29 images -> /var/www/meta/images
-[zhangguangxun@b760m public]$
+drwxr-xr-x 1 * *  44 Jun  3 19:30 .
+drwxr-xr-x 1 * * 430 Jun  3 18:24 ..
+-rw-r--r-- 1 * * 15K Jan 13 11:41 favicon.ico
+lrwxrwxrwx 1 * *  19 Jun  3 19:30 files -> /var/www/meta/files
+lrwxrwxrwx 1 * *  20 Jun  3 19:29 images -> /var/www/meta/images
+[*@b760m public]$
 ```
 
-线上现有的配置如下, 线上路径固定, 如果机器有变化等请按需要调整即可, 首次部署时已创建, 后续部署时通常无需再处理
+线上部署目录现有的配置如下, 线上路径固定, 如果机器有变化等请按需要调整即可, 首次部署时已创建, 后续部署时通常无需再处理
 
 ```bash
-zhangguangxun@VM-0-4-debian:/var/www/open-tiku$ pwd
-/var/www/open-tiku
-zhangguangxun@VM-0-4-debian:/var/www/open-tiku$ ls -al
-total 40
-drwxr-xr-x 3 root root  4096 Jun  3 15:51 .
-drwxr-xr-x 5 root root  4096 Jun  3 15:47 ..
-drwxr-xr-x 2 root root 12288 Jun  3 14:39 assets
--rw-r--r-- 1 root root 15086 Jun  3 14:39 favicon.ico
-lrwxrwxrwx 1 root root    19 Jun  3 15:51 files -> /var/www/meta/files
-lrwxrwxrwx 1 root root    20 Jun  3 15:51 images -> /var/www/meta/images
--rw-r--r-- 1 root root  2239 Jun  3 14:39 index.html
-zhangguangxun@VM-0-4-debian:/var/www/open-tiku$
+*/var/www/open-tiku$ ls -ahl
+total 140K
+drwxr-xr-x 3 * * 4.0K Dec 16 22:52 .
+drwxr-xr-x 4 root          root          4.0K Dec 16 21:09 ..
+drwxr-xr-x 2 * *  16K Dec 16 21:24 assets
+-rw-r--r-- 1 * *  15K Dec 16 21:24 favicon.ico
+lrwxrwxrwx 1 * *   19 Dec 16 22:51 files -> /var/www/meta/files
+lrwxrwxrwx 1 * *   20 Dec 16 22:52 images -> /var/www/meta/images
+-rw-r--r-- 1 * *  90K Dec 16 21:24 index.html
+-rw-r--r-- 1 * *  451 Dec 16 21:13 public_key.pem
+-rw-r--r-- 1 * * 3.8K Dec 16 21:24 __spa-fallback.html
 ```
 
 所以后续如果有资源比如 `S3` 这类简单的存储服务, 迁移是最好的.
