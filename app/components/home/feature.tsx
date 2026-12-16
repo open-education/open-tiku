@@ -1,13 +1,49 @@
 import { Card } from '@/components/ui/card';
 import { cn } from 'cn';
-import { Book, Check, ChevronRight, Target, Wand, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Book, Check, Clock, Target, Wand, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router';
 
 const colorMap = {
-  blue: 'bg-blue-50 text-blue-500',
-  purple: 'bg-violet-50 text-violet-500',
-  green: 'bg-emerald-50 text-emerald-500',
-  orange: 'bg-amber-50 text-amber-500',
+  blue: {
+    headerBg: 'from-blue-50/80 via-blue-50/30 to-white',
+    iconBox: 'bg-blue-600 text-white shadow-[0_6px_16px_rgba(37,99,235,0.22)]',
+    watermark: 'text-blue-600/[0.08]',
+    subTag: 'text-blue-600',
+    topBar: 'bg-linear-to-r from-blue-500 to-cyan-400',
+    hoverBorder: 'hover:border-blue-300/70',
+    footerHover: 'group-hover:bg-blue-600 group-hover:text-white',
+    footerText: 'text-blue-600',
+  },
+  purple: {
+    headerBg: 'from-violet-50/80 via-violet-50/30 to-white',
+    iconBox: 'bg-violet-600 text-white shadow-[0_6px_16px_rgba(124,58,237,0.22)]',
+    watermark: 'text-violet-600/[0.08]',
+    subTag: 'text-violet-600',
+    topBar: 'bg-linear-to-r from-violet-500 to-purple-400',
+    hoverBorder: 'hover:border-violet-300/70',
+    footerHover: 'group-hover:bg-violet-600 group-hover:text-white',
+    footerText: 'text-violet-600',
+  },
+  green: {
+    headerBg: 'from-emerald-50/80 via-emerald-50/30 to-white',
+    iconBox: 'bg-emerald-600 text-white shadow-[0_6px_16px_rgba(5,150,105,0.22)]',
+    watermark: 'text-emerald-600/[0.08]',
+    subTag: 'text-emerald-600',
+    topBar: 'bg-linear-to-r from-emerald-500 to-teal-400',
+    hoverBorder: 'hover:border-emerald-300/70',
+    footerHover: 'group-hover:bg-emerald-600 group-hover:text-white',
+    footerText: 'text-emerald-600',
+  },
+  orange: {
+    headerBg: 'from-amber-50/80 via-amber-50/30 to-white',
+    iconBox: 'bg-amber-500 text-white shadow-[0_6px_16px_rgba(245,158,11,0.24)]',
+    watermark: 'text-amber-600/[0.09]',
+    subTag: 'text-amber-600',
+    topBar: 'bg-linear-to-r from-amber-500 to-orange-400',
+    hoverBorder: 'hover:border-amber-300/70',
+    footerHover: 'group-hover:bg-amber-500 group-hover:text-white',
+    footerText: 'text-amber-600',
+  },
 } as const;
 
 type FeatureColor = keyof typeof colorMap;
@@ -58,35 +94,103 @@ const coreFeatures: Feature[] = [
 
 export default function Feature() {
   return (
-    <section className="bg-white py-20">
-      <div className="mx-auto max-w-300 px-10">
-        <div className="mb-12 text-center">
-          <h2 className="mb-3 text-[28px] font-bold text-gray-900">四大核心能力</h2>
-          <p className="text-sm text-gray-500">覆盖精准教学全流程，助力教师高效教学、学生个性发展</p>
+    <section className="relative overflow-hidden border-b border-slate-200/60 bg-linear-to-b from-slate-50 via-blue-50/45 to-slate-100/90 py-22 lg:py-28">
+      {/* 大尺度几何斜切色面 */}
+      <div className="pointer-events-none absolute -top-24 -left-24 h-130 w-130 -skew-x-12 bg-linear-to-br from-blue-100/70 via-cyan-50/40 to-transparent" />
+      <div className="pointer-events-none absolute -right-24 -bottom-24 h-130 w-140 -skew-x-12 bg-linear-to-tl from-emerald-100/60 via-teal-50/35 to-transparent" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 h-80 w-280 -translate-x-1/2 -translate-y-1/2 bg-white/60 blur-3xl" />
+
+      <div className="relative mx-auto max-w-360 px-6 sm:px-10">
+        {/* 区块标题 */}
+        <div className="mb-14 text-center">
+          <div className="mb-3 inline-flex items-center gap-2 border border-slate-200/80 bg-white/90 px-3.5 py-1 text-xs font-semibold tracking-wider text-slate-700 shadow-2xs">
+            <span className="inline-block h-2 w-2 bg-emerald-500" />
+            <span>全流程智能教学闭环</span>
+          </div>
+          <h2 className="mb-3 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">四大核心能力</h2>
+          <p className="mx-auto max-w-2xl text-sm text-slate-500 sm:text-base">覆盖精准教学全流程，助力教师高效教学、学生个性发展</p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {coreFeatures.map((item) => {
+        {/* 四张独立零圆角卡片 */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {coreFeatures.map((item, index) => {
             const IconComp = item.icon;
-            return (
-              <Link key={item.id} to={item.url}>
-                <Card
-                  className={cn(
-                    'group cursor-pointer gap-0 border-gray-100 bg-white px-6 py-7 shadow-none transition-all duration-200',
-                    'hover:-translate-y-1 hover:border-blue-50 hover:shadow-[0_12px_32px_rgba(30,58,138,0.1)]',
+            const theme = colorMap[item.color];
+            const isAvailable = Boolean(item.url);
+            const [moduleName, mainTitle] = item.title.split('·');
+
+            const cardContent = (
+              <Card
+                className={cn(
+                  'group relative flex h-full flex-col justify-between gap-0 overflow-hidden rounded-none border border-slate-200/55 bg-white/95 p-0 shadow-[0_8px_24px_rgba(15,23,42,0.035)] transition-all duration-300',
+                  isAvailable
+                    ? cn('cursor-pointer hover:-translate-y-1.5 hover:shadow-[0_18px_38px_rgba(15,23,42,0.08)]', theme.hoverBorder)
+                    : 'cursor-default',
+                )}
+              >
+                {/* 顶部 2px 微渐变细线，精致不生硬 */}
+                <div className={cn('h-0.5 w-full', theme.topBar)} />
+
+                {/* 卡片上半部分：柔和同色系渐层头部 + 图标框 + 位置适中的水印编号 */}
+                <div className={cn('relative bg-linear-to-b px-6 pt-7 pb-5', theme.headerBg)}>
+                  <span
+                    className={cn(
+                      'pointer-events-none absolute top-5 right-6 font-mono text-5xl leading-none font-black tracking-tighter select-none transition-transform duration-300 group-hover:scale-105',
+                      theme.watermark,
+                    )}
+                  >
+                    0{index + 1}
+                  </span>
+
+                  <div
+                    className={cn(
+                      'relative z-10 flex size-13 items-center justify-center rounded-none transition-transform duration-300',
+                      theme.iconBox,
+                      isAvailable && 'group-hover:-translate-y-0.5',
+                    )}
+                  >
+                    <IconComp className="size-6" />
+                  </div>
+                </div>
+
+                {/* 卡片主体文案区 */}
+                <div className="flex flex-1 flex-col px-6 pt-2 pb-6">
+                  <div className={cn('mb-1 text-xs font-bold tracking-wider', theme.subTag)}>{moduleName}</div>
+                  <h3 className="mb-3 text-xl font-extrabold tracking-tight text-slate-900">{mainTitle || item.title}</h3>
+                  <p className="text-sm leading-[1.75] text-slate-500">{item.desc}</p>
+                </div>
+
+                {/* 全幅底部操作栏：极淡分割线 */}
+                <div className="border-t border-slate-100/80">
+                  {isAvailable ? (
+                    <div
+                      className={cn(
+                        'flex items-center justify-between bg-slate-50/50 px-6 py-3.5 text-xs font-bold tracking-wide transition-colors duration-200',
+                        theme.footerText,
+                        theme.footerHover,
+                      )}
+                    >
+                      <span>立即进入模块</span>
+                      <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-between bg-slate-50/40 px-6 py-3.5 text-xs font-medium text-slate-400">
+                      <span>功能建设中</span>
+                      <Clock className="size-3.5 text-slate-300" />
+                    </div>
                   )}
-                >
-                  <div className={cn('mb-4.5 flex size-14 items-center justify-center rounded-[14px]', colorMap[item.color])}>
-                    <IconComp className="size-7" />
-                  </div>
-                  <div className="mb-2 text-base font-semibold text-gray-900">{item.title}</div>
-                  <p className="mb-4 flex-1 text-[13px] leading-[1.7] text-gray-500">{item.desc}</p>
-                  <div className="flex items-center gap-1 text-[13px] font-medium text-blue-500">
-                    进入
-                    <ChevronRight className="size-3.5" />
-                  </div>
-                </Card>
+                </div>
+              </Card>
+            );
+
+            return isAvailable ? (
+              <Link key={item.id} to={item.url} className="block h-full">
+                {cardContent}
               </Link>
+            ) : (
+              <div key={item.id} className="h-full">
+                {cardContent}
+              </div>
             );
           })}
         </div>

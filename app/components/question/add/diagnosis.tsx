@@ -39,7 +39,7 @@ function DiagnosisTable({ value = [], onChange }: DiagnosisTableProps) {
       <CardHeader>
         <div className="flex items-center gap-2">
           <TrendingUp className="w-5 h-5 text-primary" />
-          <CardTitle className="text-sm font-semibold">诊断表</CardTitle>
+          <CardTitle className="text-sm font-semibold">认知卡点诊断</CardTitle>
         </div>
       </CardHeader>
 

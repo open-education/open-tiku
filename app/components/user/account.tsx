@@ -97,7 +97,7 @@ function AccountEdit({ open, setOpen, infoResp, accountListRespMutate }: Account
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="w-200! max-w-[80vw]! flex flex-col">
+      <DialogContent className="w-100! max-w-[80vw]! flex flex-col">
         <DialogHeader>
           <DialogTitle className="text-sm font-semibold">账户管理</DialogTitle>
           <DialogDescription>如果需要暂停或者封禁账户, 直接修改状态即可；暂停或封禁后, 该用户将无法登录平台</DialogDescription>
