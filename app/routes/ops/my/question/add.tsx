@@ -7,7 +7,7 @@ import type { Route } from './+types/add';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '添加母题' },
+    { title: '我的工作台 · 添加母题' },
     {
       name: 'description',
       content: '收集整理网站常见的疑问和做一些适当的说明',
@@ -27,6 +27,7 @@ const initAddDefaultReq: CreateQuestionReq = {
   status: 0,
   relationType: QuestionRelationType.Base, // 默认均添加母题
   levelId: 0,
+  duration: 0,
 };
 
 export default function Index() {

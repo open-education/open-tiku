@@ -23,7 +23,7 @@ import type { Route } from './+types/textbook';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '章节/知识点' },
+    { title: '我的工作台 · 章节/知识点' },
     {
       name: 'description',
       content: '系统设置, 维护7级教材目录章节和知识点层级关系',

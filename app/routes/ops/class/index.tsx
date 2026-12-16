@@ -22,7 +22,7 @@ import type { Route } from './+types/index';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '我的班级' },
+    { title: '我的工作台 · 我的班级' },
     {
       name: 'description',
       content: '我的班级管理; 导入班级学生账号, 生成学生账户登录密码',

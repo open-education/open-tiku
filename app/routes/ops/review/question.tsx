@@ -9,7 +9,7 @@ import type { Route } from './+types/question';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '题目审核' },
+    { title: '我的工作台 · 题目审核' },
     {
       name: 'description',
       content: '对分配给我的题目进行审核, 按要求分析并做出是否通过的决定',

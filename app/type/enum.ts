@@ -18,7 +18,6 @@ export enum QuestionStatus {
 // 题目关系
 export enum QuestionRelationType {
   Similar = 1, // 变式题
-  Original = 2, // 课本原题
   Base = 3, // 母题
 }
 
@@ -149,4 +148,11 @@ export enum ReportType {
   None = 0, // 无意义
   Question = 1, // 题目
   Paper = 2, // 试卷
+}
+
+// 投诉状态枚举定义
+export enum ReportStatus {
+  Pending = 1, // 待审核
+  Published = 2, // 已发布
+  Rejected = 3, // 已拒绝
 }

@@ -32,7 +32,7 @@ import type { Route } from './+types/ck';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '挂载题型' },
+    { title: '我的工作台 · 挂载题型' },
     {
       name: 'description',
       content: '系统设置, 关联教材章节和知识点知识点的关联关系',

@@ -17,7 +17,7 @@ export const ObjectUtil = {
     const pad = (n: number) => String(n).padStart(2, '0');
 
     const date = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-    const time = `${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    const time = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 
     return `${date} ${time}`;
   },
@@ -65,6 +65,12 @@ export const ObjectUtil = {
   strToNumber: (raw: string | null): number => {
     const num = raw && raw.trim() !== '' ? Number(raw) : undefined;
     return num !== undefined && Number.isFinite(num) && num > 0 ? num : 0;
+  },
+
+  // 字符串转为指定枚举值，失败或为空时返回默认值
+  strToEnum: <T extends Record<string, string>>(raw: string | null, enumObj: T, defaultValue: T[keyof T]): T[keyof T] => {
+    const val = raw?.trim();
+    return val && Object.values(enumObj).includes(val) ? (val as T[keyof T]) : defaultValue;
   },
 };
 

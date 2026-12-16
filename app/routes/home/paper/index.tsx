@@ -3,11 +3,11 @@ import { PaperPageSource } from '@/type/enum';
 import type { PaperListReq } from '@/type/paper';
 import { StringConst } from '@/util/string';
 import { useState } from 'react';
-import type { Route } from './+types/paper';
+import type { Route } from './+types/index';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '试卷选题' },
+    { title: '开放题库 · 试卷库' },
     {
       name: 'description',
       content: '精选历年高考，中考试卷；收录名校期末和月考试卷；根据学情和章节考点进行自主组卷。',

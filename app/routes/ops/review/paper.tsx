@@ -9,7 +9,7 @@ import type { Route } from './+types/paper';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '试卷审核' },
+    { title: '我的工作台 · 试卷审核' },
     {
       name: 'description',
       content: '对分配给我的试卷进行审核, 按要求分析并做出是否通过的决定',

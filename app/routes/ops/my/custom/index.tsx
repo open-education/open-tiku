@@ -6,7 +6,7 @@ import type { Route } from './+types/index';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '我的个性化默认菜单' },
+    { title: '我的工作台 · 个性化默认菜单' },
     {
       name: 'description',
       content: '个性化定制化我的默认菜单',

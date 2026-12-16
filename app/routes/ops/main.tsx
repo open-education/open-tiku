@@ -17,7 +17,7 @@ import type { Route } from './+types/main';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '我的业务空间' },
+    { title: '我的工作台 · 我的业务空间' },
     {
       name: 'description',
       content: '管理网信息配置，我的题目和试卷',

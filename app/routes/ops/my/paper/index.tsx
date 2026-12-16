@@ -14,7 +14,7 @@ import type { Route } from './+types/index';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '我的试卷' },
+    { title: '我的工作台 · 我的试卷' },
     {
       name: 'description',
       content: '查看和管理维护我的试卷',

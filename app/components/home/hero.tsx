@@ -3,7 +3,6 @@ import type { CountInfo } from '@/type/bord';
 import { formatNumber } from '@/util/fmt';
 import { cn } from 'cn';
 
-// 总数统计
 interface CountStatProps {
   id: number;
   count: string;
@@ -12,7 +11,7 @@ interface CountStatProps {
 }
 
 interface HeroProps {
-  countInfo: CountInfo;
+  countInfo?: CountInfo;
 }
 
 export default function Hero({
@@ -24,7 +23,6 @@ export default function Hero({
     studentNum: 0,
   },
 }: HeroProps) {
-  // 生成统计信息
   const stats: CountStatProps[] = [
     {
       id: 1,
@@ -35,7 +33,7 @@ export default function Hero({
     {
       id: 2,
       count: formatNumber(countInfo.questionNum),
-      className: 'text-green-600',
+      className: 'text-emerald-600',
       title: '道优质题目',
     },
     {
@@ -59,28 +57,39 @@ export default function Hero({
   ];
 
   return (
-    <section className="relative overflow-hidden bg-linear-to-br from-blue-50 via-blue-100 via-40% to-blue-200 pt-20 pb-22.5">
-      <div className="relative mx-auto max-w-300 px-10">
-        <div className="mx-auto max-w-215 text-center">
-          <Badge className="mb-6 border-0 bg-blue-500/15 p-4 text-[13px] font-medium text-blue-900 shadow-none hover:bg-blue-500/15">
+    <section className="relative overflow-hidden border-b border-emerald-200/70 bg-linear-to-br from-emerald-50 via-emerald-100/75 to-teal-100/85 pt-22 pb-24">
+      {/* 去掉格子背景，改用干净的大尺度几何斜切光影，与第二屏保持一致的通透质感 */}
+      <div className="pointer-events-none absolute -top-24 -left-24 h-120 w-130 -skew-x-12 bg-linear-to-br from-white/55 via-emerald-50/30 to-transparent" />
+      <div className="pointer-events-none absolute -right-24 -bottom-24 h-120 w-140 -skew-x-12 bg-linear-to-tl from-teal-200/45 via-cyan-100/25 to-transparent" />
+
+      <div className="relative mx-auto max-w-360 px-6 sm:px-10">
+        <div className="mx-auto max-w-4xl text-center">
+          {/* 零圆角翡翠绿徽章 */}
+          <Badge className="mb-7 rounded-none border border-emerald-300/80 bg-white/85 px-4 py-3 text-[13px] font-medium text-emerald-900 shadow-none backdrop-blur-xs hover:bg-white">
             📚 协同共创 · 智能开放教育生态
           </Badge>
 
-          <h1 className="mb-4.5 text-[38px] leading-[1.4] font-bold text-blue-900">
-            优质题库协同共创，AI 助力精准教学
-            <br />
-            <span className="text-gray-800">让每个学生获得适配自身的个性化学习路径</span>
+          {/* 主标题：深墨绿主字 + 科技蓝青渐变高亮词 */}
+          <h1 className="mb-5 text-3xl leading-[1.4] font-bold tracking-tight text-emerald-950 sm:text-4xl lg:text-[42px]">
+            优质题库协同共创，
+            <span className="bg-linear-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent">AI 助力精准教学</span>
+            ，让每个学生获得适配自身的个性化学习路径
           </h1>
 
-          <p className="mx-auto mb-9 max-w-175 text-base leading-[1.8] text-gray-600">
+          {/* 副标题 */}
+          <p className="mx-auto mb-11 max-w-3xl text-base leading-[1.8] text-slate-700 sm:text-lg">
             依托母子题分层资源，打造「教-学-练-评-补」全闭环智能开放教育生态
           </p>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-5 w-fit mx-auto justify-items-center">
+          {/* 统计栏 */}
+          <div className="mx-auto grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-4">
             {stats.map((item) => (
-              <div key={item.id} className="flex flex-col items-center justify-center p-4 text-center">
-                <h2 className={cn('text-2xl font-bold', item.className)}>{item.count}</h2>
-                <h6 className="text-muted-foreground text-sm">{item.title}</h6>
+              <div
+                key={item.id}
+                className="flex flex-col items-center justify-center border border-emerald-200/70 bg-white/85 px-3 py-4 backdrop-blur-xs transition-colors hover:border-emerald-400 hover:bg-white"
+              >
+                <div className={cn('text-2xl font-bold tracking-tight', item.className)}>{item.count}</div>
+                <div className="mt-1 text-xs font-medium text-slate-600 sm:text-sm">{item.title}</div>
               </div>
             ))}
           </div>

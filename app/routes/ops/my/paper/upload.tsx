@@ -4,7 +4,7 @@ import type { Route } from './+types/upload';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '上传试卷' },
+    { title: '我的工作台 · 上传试卷' },
     {
       name: 'description',
       content: '收集现有试卷上传至试卷中心',

@@ -7,7 +7,7 @@ import { StringConst } from '@/util/string';
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: '帮助中心-FAQs' },
+    { title: '开放题库 · 帮助中心-FAQs' },
     {
       name: 'description',
       content: '收集整理网站常见的疑问和做一些适当的说明',
