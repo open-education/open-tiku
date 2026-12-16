@@ -78,7 +78,7 @@ export default function Footer() {
             {/* GitHub 开源仓库零圆角徽章按钮 */}
             <div className="mt-5">
               <Link
-                to="https://github.com"
+                to="https://github.com/open-education/open-tiku"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2.5 rounded-none border border-emerald-300/80 bg-white/90 px-4 py-2.5 text-xs font-bold text-slate-800 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500 hover:bg-white hover:text-emerald-800"
