@@ -9,7 +9,7 @@ import type { QuestionBaseInfoResp, QuestionInfoResp, QuestionListResp, Question
 import { useQuestionOtherDictList } from '@/util/fetcher';
 import { httpClient } from '@/util/http';
 import { ArrayUtil, ObjectUtil, TextbookUtil } from '@/util/object';
-import { BookMarked, ChevronDown, CornerDownRight, Crown, FileCheck2, GitFork, Layers, Sparkles, TrendingUp } from 'lucide-react';
+import { ArrowRight, BookMarked, ChevronDown, CornerDownRight, Crown, FileCheck2, GitFork, Layers, Sparkles, TrendingUp } from 'lucide-react';
 import React, { useEffect, useMemo, useState } from 'react';
 import type { Route } from './+types/similar';
 
@@ -33,7 +33,7 @@ export async function clientLoader({ request }: Route.ClientLoaderArgs) {
   return { id, source };
 }
 
-// 变式题列表样式
+// 变式题列表样式（各分组专属悬停高亮与当前题强调色）
 const similarGroups = [
   {
     key: 'basic',
@@ -45,6 +45,9 @@ const similarGroups = [
     accentBorder: 'border-emerald-500/25',
     badgeBg: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300',
     dotColor: 'bg-emerald-500',
+    hoverRow: 'hover:bg-emerald-500/[0.06] hover:text-emerald-950 dark:hover:text-emerald-100',
+    activeRow: 'bg-emerald-500/[0.08] border-l-4 border-l-emerald-500',
+    activeTag: 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950',
   },
   {
     key: 'applied',
@@ -56,6 +59,9 @@ const similarGroups = [
     accentBorder: 'border-blue-500/25',
     badgeBg: 'bg-blue-500/15 text-blue-700 dark:text-blue-300',
     dotColor: 'bg-blue-500',
+    hoverRow: 'hover:bg-blue-500/[0.06] hover:text-blue-950 dark:hover:text-blue-100',
+    activeRow: 'bg-blue-500/[0.08] border-l-4 border-l-blue-500',
+    activeTag: 'bg-blue-600 text-white dark:bg-blue-500 dark:text-zinc-950',
   },
   {
     key: 'advanced',
@@ -67,6 +73,9 @@ const similarGroups = [
     accentBorder: 'border-amber-500/25',
     badgeBg: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
     dotColor: 'bg-amber-500',
+    hoverRow: 'hover:bg-amber-500/[0.06] hover:text-amber-950 dark:hover:text-amber-100',
+    activeRow: 'bg-amber-500/[0.08] border-l-4 border-l-amber-500',
+    activeTag: 'bg-amber-600 text-white dark:bg-amber-500 dark:text-zinc-950',
   },
   {
     key: 'extended',
@@ -78,6 +87,9 @@ const similarGroups = [
     accentBorder: 'border-purple-500/25',
     badgeBg: 'bg-purple-500/15 text-purple-700 dark:text-purple-300',
     dotColor: 'bg-purple-500',
+    hoverRow: 'hover:bg-purple-500/[0.06] hover:text-purple-950 dark:hover:text-purple-100',
+    activeRow: 'bg-purple-500/[0.08] border-l-4 border-l-purple-500',
+    activeTag: 'bg-purple-600 text-white dark:bg-purple-500 dark:text-zinc-950',
   },
 ];
 
@@ -193,6 +205,23 @@ export default function Index({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="space-y-3">
+      {/* 轻量入场动画关键帧 */}
+      <style>{`
+        @keyframes fadeSlideUp {
+          from {
+            opacity: 0;
+            transform: translateY(6px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        .animate-stagger-item {
+          animation: fadeSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+      `}</style>
+
       {showLoading && <Loading />}
       {infoRespErr}
       {baseRespErr}
@@ -217,8 +246,8 @@ export default function Index({ loaderData }: Route.ComponentProps) {
                 </div>
               </div>
 
-              <a href={`/question/info?id=${baseResp?.baseInfo.id}`} target="_blank">
-                <Button variant="outline" size="sm">
+              <a href={`/question/info?id=${baseResp?.baseInfo.id}`} target="_blank" rel="noreferrer">
+                <Button variant="outline" size="sm" className="transition-transform active:scale-95">
                   详情
                 </Button>
               </a>
@@ -239,7 +268,7 @@ export default function Index({ loaderData }: Route.ComponentProps) {
               <div className="min-w-0 space-y-2.5">
                 <div className="flex items-center gap-2.5">
                   <span className="inline-flex items-center gap-1.5 rounded-md bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground">
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary-foreground" />
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary-foreground" />
                     当前题目
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs font-medium text-primary">
@@ -262,8 +291,8 @@ export default function Index({ loaderData }: Route.ComponentProps) {
                 </div>
               </div>
 
-              <a href={`/question/info?id=${infoResp?.baseInfo.id}`} target="_blank">
-                <Button variant="default" size="sm">
+              <a href={`/question/info?id=${infoResp?.baseInfo.id}`} target="_blank" rel="noreferrer">
+                <Button variant="default" size="sm" className="transition-transform active:scale-95">
                   详情
                 </Button>
               </a>
@@ -290,12 +319,15 @@ export default function Index({ loaderData }: Route.ComponentProps) {
             const isCollapsed = !!collapsed[group.key];
 
             return (
-              <section key={group.key} className="overflow-hidden border border-border/80 bg-card shadow-xs transition-shadow hover:shadow-sm">
+              <section
+                key={group.key}
+                className="overflow-hidden border border-border/80 bg-card shadow-xs transition-shadow duration-200 hover:shadow-sm"
+              >
                 {/* 分类头部栏 */}
                 <div
                   onClick={() => !isEmpty && toggleGroup(group.key)}
-                  className={`flex items-center justify-between p-3 ${
-                    isEmpty ? 'bg-muted/20' : 'cursor-pointer bg-muted/30 transition-colors hover:bg-muted/50'
+                  className={`flex items-center justify-between p-3 transition-colors duration-200 ${
+                    isEmpty ? 'bg-muted/20' : 'cursor-pointer bg-muted/30 hover:bg-muted/50'
                   }`}
                 >
                   <div className="flex items-center gap-3.5">
@@ -322,33 +354,75 @@ export default function Index({ loaderData }: Route.ComponentProps) {
                   ) : (
                     <div className="flex items-center gap-2 text-xs text-muted-foreground">
                       <span className="hidden sm:inline">{isCollapsed ? '展开列表' : '收起'}</span>
-                      <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isCollapsed ? '-rotate-90' : 'rotate-0'}`} />
+                      <ChevronDown className={`h-4 w-4 transition-transform duration-300 ease-out ${isCollapsed ? '-rotate-90' : 'rotate-0'}`} />
                     </div>
                   )}
                 </div>
 
-                {/* 题目通栏清单 */}
-                {!isEmpty && !isCollapsed && (
-                  <div className="divide-y divide-border/60 border-t border-border/60">
-                    {items.map((item) => (
-                      <div key={item.id} className="group flex items-start justify-between px-3 py-2 gap-4 transition-colors hover:bg-muted/25">
-                        <div className="flex min-w-0 items-start gap-3">
-                          <span
-                            aria-hidden="true"
-                            className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full opacity-60 transition-opacity group-hover:opacity-100 ${group.dotColor}`}
-                          />
-                          <div className="line-clamp-4 group-hover:text-foreground">
-                            <TitleShow title={item.title} comment={''} />
-                          </div>
-                        </div>
+                {/* 平滑折叠/展开容器（展开后恢复 overflow-visible 避免高公式上下被裁切） */}
+                {!isEmpty && (
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                      isCollapsed ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'
+                    }`}
+                  >
+                    <div className={isCollapsed ? 'overflow-hidden' : 'overflow-visible'}>
+                      <div className="divide-y divide-border/60 border-t border-border/60">
+                        {items.map((item, idx) => {
+                          const isCurrent = item.id === loaderData.id;
 
-                        <a href={`/question/info?id=${item.id}`} target="_blank">
-                          <Button variant="outline" size="sm">
-                            详情
-                          </Button>
-                        </a>
+                          return (
+                            <div
+                              key={item.id}
+                              style={{ animationDelay: `${Math.min(idx * 40, 320)}ms` }}
+                              className={`animate-stagger-item group relative flex items-start justify-between gap-4 px-3 py-2.5 transition-all duration-200 ${
+                                isCurrent ? `${group.activeRow} pl-3.5` : `${group.hoverRow} hover:pl-4`
+                              }`}
+                            >
+                              {/* 非当前题悬停时滑入的对应变式主题色竖条 */}
+                              {!isCurrent && (
+                                <span
+                                  aria-hidden="true"
+                                  className={`absolute bottom-0 left-0 top-0 w-1 origin-center scale-y-0 transition-transform duration-200 group-hover:scale-y-100 ${group.dotColor}`}
+                                />
+                              )}
+
+                              <div className="flex min-w-0 items-start gap-2.5">
+                                {isCurrent ? (
+                                  <span
+                                    className={`mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded px-1.5 py-0.5 text-[11px] font-semibold ${group.activeTag}`}
+                                  >
+                                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-current" />
+                                    当前题目
+                                  </span>
+                                ) : (
+                                  <span
+                                    aria-hidden="true"
+                                    className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full opacity-60 transition-all duration-200 group-hover:scale-125 group-hover:opacity-100 ${group.dotColor}`}
+                                  />
+                                )}
+
+                                {/* 移除 line-clamp-4，让高行高公式（分式/根式/矩阵等）完整自然撑开 */}
+                                <div
+                                  className={`min-w-0 leading-relaxed transition-colors ${
+                                    isCurrent ? 'font-medium text-foreground' : `group-hover:${group.accentText}`
+                                  }`}
+                                >
+                                  <TitleShow title={item.title} comment={''} />
+                                </div>
+                              </div>
+
+                              <a href={`/question/info?id=${item.id}`} target="_blank" rel="noreferrer" className="shrink-0">
+                                <Button variant={isCurrent ? 'default' : 'outline'} size="sm" className="gap-1 transition-all active:scale-95">
+                                  <span>详情</span>
+                                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                                </Button>
+                              </a>
+                            </div>
+                          );
+                        })}
                       </div>
-                    ))}
+                    </div>
                   </div>
                 )}
               </section>
